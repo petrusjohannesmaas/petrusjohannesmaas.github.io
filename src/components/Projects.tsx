@@ -8,28 +8,28 @@ interface Project {
 
 const PROJECTS: Project[] = [
   {
-    title: 'AI-OS',
+    title: 'Mercy-OS',
     description:
-      'Test build of an Ubuntu-based Linux distribution featuring a custom AI productivity suite, focussed on developers (and AI enthusiasts). Built with Flutter / Dart, it leverages RAG for instant, contextual assistance and persistent memory.',
-    tags: ['Dart', 'Flutter', 'Gemma', 'SQLite-vector'],
+      'An immutable, declarative, AI-native operating system designed to turn natural language into real, local actions - without sacrificing control, reproducibility, or security. Built on top of NixOS with Python with native GTK applications',
+    tags: ['Linux', 'CI/CD', 'Python', 'MCP', 'AI Agents', 'GTK'],
     link: '#',
-    image: '/project_3.jpeg',
+    image: '/mercyos_screenshot.png',
   },
   {
     title: 'Bietjie Magrietjie',
     description:
-      'A full-stack React e-commerce platform built for an author that includes a blog, sales funnels, lead capturing, marketing automations and database (KV) deployed on Cloudflare.',
-    tags: ['React', 'TypeScript', 'Cloudflare', 'Tailwind CSS', 'n8n'],
+      'A full-stack React e-commerce platform with checkout built for an author. Project includes a custom blog, sales funnels, lead capturing, marketing automations and cloud database.',
+    tags: ['React', 'TypeScript', 'Cloudflare Workers', 'Tailwind CSS', 'MailerLite'],
     link: 'https://bietjie-magrietjie.pages.dev',
-    image: '/project_2.png',
+    image: '/bietjiemagrietjie_slide_3.png',
   },
   {
-    title: 'Prompt Vault',
+    title: 'Voltura Solar',
     description:
-      'A full-stack Flutter application with authentication for building, optimizing and managing AI project prompts. Fully deployed on Firebase hosting',
-    tags: ['Flutter', 'Dart', 'Firebase'],
+      '“Automated invoice reminder system integrated with customer database, detecting overdue invoices and sending escalating payment notices. Project also includes a sales funnel page with FAQ, lead capture and marketing automations.',
+    tags: ['React', 'TypeScript', 'MariaDB', 'Tailwind CSS', 'n8n', 'MailerLite'],
     link: '#',
-    image: '/project_1.png',
+    image: '/voltura_screenshot.png',
   },
 ];
 

@@ -67,7 +67,7 @@ export default function Home() {
             <div className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[420px] lg:h-[420px] rounded-full border-4 border-[#1d6bf3] p-1.5 shadow-2xl overflow-hidden bg-white dark:bg-[#0a1628] group">
               <div className="absolute inset-0 bg-[#1d6bf3]/10 group-hover:bg-transparent transition-colors duration-500" />
               <img
-                src="/pfp.jpg"
+                src="/pfp.png"
                 alt="Petrus J. Maas"
                 className="w-full h-full object-cover rounded-full grayscale hover:grayscale-0 transition-all duration-700"
               />
