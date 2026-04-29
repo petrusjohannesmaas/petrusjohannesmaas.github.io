@@ -3,7 +3,7 @@ interface SkillCategory {
   title: string;
   icon: React.ReactNode;
   skills: string[];
-  techIcons: string[];
+  techIcons: { class: string; name: string }[];
 }
 
 const SKILL_CATEGORIES: SkillCategory[] = [
@@ -19,12 +19,12 @@ const SKILL_CATEGORIES: SkillCategory[] = [
       'UI/UX Principles',
     ],
     techIcons: [
-      'devicon-react-original colored',
-      'devicon-typescript-plain colored',
-      'devicon-html5-plain colored',
-      'devicon-css3-plain colored',
-      'devicon-tailwindcss-plain colored',
-      'devicon-flutter-plain colored',
+      { class: 'devicon-react-original colored', name: 'React' },
+      { class: 'devicon-typescript-plain colored', name: 'TypeScript' },
+      { class: 'devicon-html5-plain colored', name: 'HTML5' },
+      { class: 'devicon-css3-plain colored', name: 'CSS3' },
+      { class: 'devicon-tailwindcss-plain colored', name: 'Tailwind CSS' },
+      { class: 'devicon-flutter-plain colored', name: 'Flutter' },
     ],
   },
   {
@@ -39,12 +39,12 @@ const SKILL_CATEGORIES: SkillCategory[] = [
       'Data Modeling',
     ],
     techIcons: [
-      'devicon-nodejs-plain colored',
-      'devicon-express-original',
-      'devicon-python-plain colored',
-      'devicon-flask-plain',
-      'devicon-mongoose-original colored',
-      'devicon-sqlalchemy-plain',
+      { class: 'devicon-nodejs-plain colored', name: 'Node.js' },
+      { class: 'devicon-express-original', name: 'Express' },
+      { class: 'devicon-python-plain colored', name: 'Python' },
+      { class: 'devicon-flask-plain', name: 'Flask' },
+      { class: 'devicon-mongoose-original colored', name: 'Mongoose' },
+      { class: 'devicon-sqlalchemy-plain', name: 'SQLAlchemy' },
     ],
   },
   {
@@ -59,14 +59,14 @@ const SKILL_CATEGORIES: SkillCategory[] = [
       'Reverse Proxy Management',
     ],
     techIcons: [
-      'devicon-docker-plain colored',
-      'devicon-jenkins-plain colored',
-      'devicon-github-plain colored',
-      'devicon-digitalocean-original colored',
-      'devicon-k3os-original colored',
-      'devicon-kubernetes-plain colored',
-      'devicon-cloudflare-plain colored',
-      'devicon-nginx-original colored',
+      { class: 'devicon-docker-plain colored', name: 'Docker' },
+      { class: 'devicon-jenkins-plain colored', name: 'Jenkins' },
+      { class: 'devicon-github-plain colored', name: 'GitHub' },
+      { class: 'devicon-digitalocean-original colored', name: 'DigitalOcean' },
+      { class: 'devicon-k3os-original colored', name: 'K3S' },
+      { class: 'devicon-kubernetes-plain colored', name: 'Kubernetes' },
+      { class: 'devicon-cloudflare-plain colored', name: 'Cloudflare' },
+      { class: 'devicon-nginx-original colored', name: 'NGINX' },
     ],
   },
   {
@@ -80,10 +80,10 @@ const SKILL_CATEGORIES: SkillCategory[] = [
       'Configuration Management',
     ],
     techIcons: [
-      'devicon-bash-plain',
-      'devicon-python-plain colored',
-      'devicon-ansible-plain',
-      'devicon-vagrant-plain colored',
+      { class: 'devicon-bash-plain', name: 'Bash' },
+      { class: 'devicon-python-plain colored', name: 'Python' },
+      { class: 'devicon-ansible-plain', name: 'Ansible' },
+      { class: 'devicon-vagrant-plain colored', name: 'Vagrant' },
     ],
   },
   {
@@ -98,36 +98,37 @@ const SKILL_CATEGORIES: SkillCategory[] = [
       'Virtualization Management',
     ],
     techIcons: [
-      'devicon-prometheus-original colored',
-      'devicon-proxmox-plain-wordmark',
-      'devicon-debian-plain colored',
-      'devicon-ubuntu-plain',
-      'devicon-opensuse-original colored',
+      { class: 'devicon-prometheus-original colored', name: 'Prometheus' },
+      { class: 'devicon-proxmox-plain-wordmark', name: 'Proxmox' },
+      { class: 'devicon-debian-plain colored', name: 'Debian' },
+      { class: 'devicon-ubuntu-plain', name: 'Ubuntu' },
+      { class: 'devicon-opensuse-original colored', name: 'OpenSUSE' },
     ],
   },
   {
     title: 'Artificial Intelligence',
     icon: <i className="fa-solid fa-robot" style={{ fontSize: '20px' }}></i>,
     skills: [
-      'Data Preprocessing',
-      'Model Training & Evaluation',
-      'Hyperparameter Tuning',
-      'RAG Pipelines',
-      'Vector Database Integration',
-      'Ethical AI Practices',
-    ],
-    techIcons: [
-      'devicon-firebase-plain colored',
-      'devicon-dart-plain colored',
-      'devicon-google-plain colored',
-      'devicon-sqlite-plain colored',
+      'Agentic Workflow Design',
+      'MCP Tool Integration',
+      'Local LLM Deployment (llama.cpp)',
+      'Declarative AI Infrastructure',
+      'Intent Routing & Dispatch',
+      'System-Level AI Integration',
+     ],
+     techIcons: [
+      { class: 'devicon-firebase-plain colored', name: 'Firebase AI Logic' },
+      { class: 'devicon-dart-plain colored', name: 'Dart MCP' },
+      { class: 'devicon-nixos-plain colored', name: 'NixOS' },
+      { class: 'devicon-google-plain colored', name: 'Google Gemini' },
+      { class: 'devicon-sqlite-plain colored', name: 'SQLite Vec' },
     ],
   },
 ];
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-24 bg-white dark:bg-[#0a1628]">
+    <section id="skills" className="py-24 bg-[#f1f5f9] dark:bg-[#0d1f3c]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading */}
         <div className="mb-14">
@@ -176,9 +177,12 @@ export default function Skills() {
                   Technologies
                 </p>
                 <div className="flex flex-wrap gap-3">
-                  {cat.techIcons.map((icon, idx) => (
-                    <div key={idx} className="group/icon">
-                      <i className={`${icon} text-xl opacity-70 hover:opacity-100 transition-opacity`} />
+                  {cat.techIcons.map((tech, idx) => (
+                    <div key={idx} className="group/icon relative flex items-center justify-center">
+                      <i className={`${tech.class} text-xl opacity-70 hover:opacity-100 transition-opacity`} />
+                      <span className="absolute bottom-full mb-2 hidden group-hover/icon:block bg-[#0a1628] text-white text-[10px] font-bold px-2 py-1 rounded whitespace-nowrap z-20 shadow-lg border border-slate-700">
+                        {tech.name}
+                      </span>
                     </div>
                   ))}
                 </div>

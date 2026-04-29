@@ -1,0 +1,51 @@
+{
+  "technologies": {
+    "Front-End Development": [
+      "React",
+      "TypeScript",
+      "HTML5",
+      "CSS3",
+      "Tailwind CSS",
+      "Flutter"
+    ],
+    "Back-End Development": [
+      "Node.js",
+      "Express",
+      "Python",
+      "Flask",
+      "Mongoose",
+      "SQLAlchemy"
+    ],
+    "DevOps & Cloud": [
+      "Docker",
+      "Jenkins",
+      "GitHub",
+      "DigitalOcean",
+      "K3S",
+      "Kubernetes",
+      "Cloudflare",
+      "NGINX"
+    ],
+    "Automation & Scripting": [
+      "Bash",
+      "Python",
+      "Ansible",
+      "Vagrant"
+    ],
+    "SysAdmin": [
+      "Prometheus",
+      "Proxmox",
+      "Debian",
+      "Ubuntu",
+      "OpenSUSE"
+    ],
+    "Artificial Intelligence": [
+      "Firebase AI Logic",
+      "Dart MCP",
+      "NixOS",
+      "Google Gemini",
+      "SQLite Vec"
+    ]
+  }
+}
+

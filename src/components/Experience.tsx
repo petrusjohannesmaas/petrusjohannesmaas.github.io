@@ -26,7 +26,7 @@ const JOBS: Job[] = [
       'Built a home-lab Kubernetes cluster to experiment with container orchestration and self-hosting.',
     ],
     logo: '/megs_logo.png',
-    accent: '#ca1919ff',
+    accent: '#ca1919',
     icon: 'fa-solid fa-flask',
   },
   {
@@ -61,7 +61,7 @@ const JOBS: Job[] = [
       'Automated routine maintenance with shell scripting, reducing manual administrative effort by 35%',
     ],
     logo: '/zasync_logo.png',
-    accent: '#0b84f5ff',
+    accent: '#0b84f5',
     icon: 'fa-solid fa-code',
   },
   {
@@ -191,7 +191,7 @@ export default function Experience() {
                 {/* Card header with logo + SVG pattern */}
                 <div
                   className="relative h-52 flex items-center justify-start pl-8 overflow-hidden"
-                  style={{ background: `${job.accent}0a` }}
+                  style={{ background: `${job.accent}1a` }}
                 >
                   {/* Logo — large */}
                   <img

@@ -1,11 +1,10 @@
 import { useState, useEffect } from 'react';
 
 const NAV_LINKS = [
-  { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
-  { label: 'Experience', href: '#experience' },
   { label: 'Projects', href: '#projects' },
   { label: 'Skills', href: '#skills' },
+  { label: 'Experience', href: '#experience' },
 ];
 
 export default function Navbar() {
@@ -42,22 +41,36 @@ export default function Navbar() {
         : 'bg-transparent'
         }`}
     >
-      <nav className="w-full px-6 lg:px-12 flex items-center justify-between h-16 relative">
-        {/* Brand */}
+      <nav className="max-w-[1440px] mx-auto w-full px-6 lg:px-16 flex items-center justify-between h-20 relative">
+        {/* Mobile: Brand (Absolute left) */}
         <a
           href="#home"
-          className="font-['Montserrat'] font-extrabold text-xl tracking-tight text-[#0a1628] dark:text-white"
+          className="md:hidden absolute left-6 flex items-center gap-3 font-['Montserrat'] font-extrabold text-xl tracking-tight text-[#0a1628] dark:text-white"
         >
-          PJ<span className="text-[#1d6bf3]"> MAAS</span>
+          <img src="/logo-favicon.svg" alt="Logo" className="w-8 h-8" />
+          <span>
+            PJ<span className="text-[#1d6bf3]"> MAAS</span>
+          </span>
+        </a>
+
+        {/* Desktop: Brand (Natural flow) */}
+        <a
+          href="#home"
+          className="hidden md:flex items-center gap-4 font-['Montserrat'] font-extrabold text-xl tracking-tight text-[#0a1628] dark:text-white shrink-0"
+        >
+          <img src="/logo-favicon.svg" alt="Logo" className="w-9 h-9" />
+          <span>
+            PJ<span className="text-[#1d6bf3]"> MAAS</span>
+          </span>
         </a>
 
         {/* Desktop links */}
-        <ul className="hidden md:flex items-center gap-1 absolute left-1/2 -translate-x-1/2">
+        <ul className="hidden md:flex items-center md:gap-8 lg:gap-12">
           {NAV_LINKS.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
-                className="px-3 py-1.5 text-sm font-medium text-[#475569] hover:text-[#1d6bf3] transition-colors dark:text-slate-300 dark:hover:text-[#4f8ef7]"
+                className="px-2 py-1 text-sm lg:text-base font-bold text-[#475569] hover:text-[#1d6bf3] transition-colors dark:text-slate-300 dark:hover:text-[#4f8ef7]"
               >
                 {l.label}
               </a>
@@ -65,20 +78,13 @@ export default function Navbar() {
           ))}
         </ul>
 
-        {/* Desktop actions */}
-        <div className="hidden md:flex items-center gap-2">
-          <a
-            href="#proposals"
-            className="flex items-center gap-2 bg-[#1d6bf3] text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-[#1558d6] transition-colors"
-          >
-            <i className="fa-brands fa-square-upwork" style={{ fontSize: '13px' }}></i>
-            Proposals
-          </a>
-          {/* Theme toggle pill */}
+        {/* Desktop actions & Mobile Toggle wrapper */}
+        <div className="flex items-center gap-4 md:gap-6 shrink-0 md:static w-full md:w-auto justify-center">
+          {/* Theme toggle pill (Desktop & Mobile centered) */}
           <button
             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
             aria-label="Toggle theme"
-            className="ml-2 flex items-center gap-0.5 rounded-full px-1 py-1 transition-all duration-300 bg-white border border-slate-200 shadow-sm dark:bg-[#0d1f3c] dark:border-slate-700"
+            className="flex items-center gap-0.5 rounded-full px-1 py-1 transition-all duration-300 bg-white border border-slate-200 shadow-sm dark:bg-[#0d1f3c] dark:border-slate-700 hover:border-[#1d6bf3] z-10"
           >
             <span
               className={`flex items-center justify-center w-7 h-7 rounded-full transition-all duration-300 ${theme === 'light' ? 'bg-[#1d6bf3] text-white' : 'text-slate-400'
@@ -93,32 +99,21 @@ export default function Navbar() {
               <i className="fa-solid fa-moon" style={{ fontSize: '13px' }}></i>
             </span>
           </button>
+
+          {/* Desktop Proposals */}
+          <a
+            href="#proposals"
+            className="hidden md:flex items-center gap-2 bg-[#1d6bf3] text-white text-sm lg:text-base font-bold px-6 py-3 rounded-xl hover:bg-[#1558d6] transition-all hover:shadow-lg hover:shadow-blue-500/20 active:scale-95"
+          >
+            <i className="fa-brands fa-square-upwork" style={{ fontSize: '15px' }}></i>
+            Proposals
+          </a>
         </div>
 
-        {/* Mobile: toggle pill */}
-        <button
-          onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-          aria-label="Toggle theme"
-          className="md:hidden flex items-center gap-0.5 rounded-full px-1 py-1 transition-all duration-300 bg-white border border-slate-200 shadow-sm dark:bg-[#0d1f3c] dark:border-slate-700"
-        >
-          <span
-            className={`flex items-center justify-center w-7 h-7 rounded-full transition-all duration-300 ${theme === 'light' ? 'bg-[#1d6bf3] text-white' : 'text-slate-400'
-              }`}
-          >
-            <i className="fa-solid fa-sun" style={{ fontSize: '13px' }}></i>
-          </span>
-          <span
-            className={`flex items-center justify-center w-7 h-7 rounded-full transition-all duration-300 ${theme === 'dark' ? 'bg-[#1d6bf3] text-white' : 'text-slate-400'
-              }`}
-          >
-            <i className="fa-solid fa-moon" style={{ fontSize: '13px' }}></i>
-          </span>
-        </button>
-
-        {/* Hamburger (mobile) */}
+        {/* Mobile: Hamburger (Absolute right) */}
         <button
           onClick={() => setOpen(!open)}
-          className="md:hidden p-2 rounded-md text-[#0a1628] dark:text-white"
+          className="md:hidden absolute right-6 p-2 rounded-md text-[#0a1628] dark:text-white"
           aria-label="Toggle menu"
         >
           {open ? <i className="fa-solid fa-xmark" style={{ fontSize: '22px' }}></i> : <i className="fa-solid fa-bars" style={{ fontSize: '22px' }}></i>}

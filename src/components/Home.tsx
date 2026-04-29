@@ -115,16 +115,16 @@ export default function Home() {
               style={{ animationDelay: '0.4s' }}
             >
               <a
-                href="#experience"
+                href="#projects"
                 className="inline-flex items-center gap-2 bg-[#1d6bf3] hover:bg-[#1558d6] text-white font-semibold px-6 py-3 rounded-xl transition-colors"
               >
-                My Experience
+                View Projects
               </a>
               <a
-                href="#projects"
+                href="#experience"
                 className="inline-flex items-center gap-2 border-2 border-[#e2e8f0] hover:border-[#1d6bf3] text-[#0a1628] dark:text-white dark:border-slate-700 font-semibold px-6 py-3 rounded-xl transition-colors"
               >
-                View Projects
+                My Experience
               </a>
             </div>
 

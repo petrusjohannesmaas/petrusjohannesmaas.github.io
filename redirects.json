@@ -1,0 +1,34 @@
+{
+  "redirects": [
+    {
+      "source": "/blog",
+      "destination": "https://petrusjohannesmaas.github.io/research-lab/",
+      "description": "Direct link to the research lab blog"
+    },
+    {
+      "source": "/cv",
+      "destination": "/PJ%20Maas%20CV%20(2026).pdf",
+      "description": "Direct link to the latest CV PDF"
+    },
+    {
+      "source": "/upwork",
+      "destination": "https://www.upwork.com/freelancers/~0115123195757e4159",
+      "description": "Freelance profile on Upwork"
+    },
+    {
+      "source": "/github",
+      "destination": "https://github.com/petrusjohannesmaas",
+      "description": "GitHub profile (Update with your actual username if different)"
+    },
+    {
+      "source": "/linkedin",
+      "destination": "https://linkedin.com/in/your-profile",
+      "description": "LinkedIn profile (Please fill in your profile URL)"
+    },
+    {
+      "source": "/bietjie-magrietjie",
+      "destination": "https://bietjie-magrietjie.pages.dev",
+      "description": "Project live link"
+    }
+  ]
+}

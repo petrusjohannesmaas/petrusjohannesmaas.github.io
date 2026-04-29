@@ -70,9 +70,14 @@ export default function Footer() {
 
         <div className="border-t border-slate-200 dark:border-slate-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-600">
           <p>© {new Date().getFullYear()} Petrus J. Maas. All rights reserved.</p>
-          <p className="flex items-center gap-1">
-            Built with <i className="fa-solid fa-heart text-[#1d6bf3]" style={{ fontSize: '11px' }}></i> using React & Tailwind
-          </p>
+          <div className="flex flex-col items-center sm:items-end gap-1">
+            <p className="flex items-center gap-1">
+              Built with <i className="fa-solid fa-heart text-[#1d6bf3]" style={{ fontSize: '11px' }}></i> using React & Tailwind
+            </p>
+            <a href="https://www.flaticon.com/free-icons/resume-and-cv" title="resume and cv icons" className="hover:text-[#1d6bf3] transition-colors">
+              Resume and cv icons created by Md Tanvirul Haque - Flaticon
+            </a>
+          </div>
         </div>
       </div>
     </footer>
