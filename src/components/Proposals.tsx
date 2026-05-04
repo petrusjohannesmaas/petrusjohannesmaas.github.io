@@ -13,7 +13,7 @@ export default function Proposals() {
       `}</style>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden bg-[#1d6bf3] rounded-[2rem] p-10 md:p-16 lg:p-20 flex flex-col items-start shadow-xl border border-blue-400/30 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl">
-          
+
           {/* Concentric Circles Background */}
           <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/4 w-[800px] h-[800px] pointer-events-none opacity-80 mix-blend-overlay">
             <svg viewBox="0 0 800 800" className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
@@ -39,7 +39,7 @@ export default function Proposals() {
           <div className="relative z-10 flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto shrink-0">
             {/* Button 1: Upwork */}
             <a
-              href="https://upwork.com/"
+              href="https://www.upwork.com/freelancers/~016bc9bd743abc53ca?mp_source=share"
               target="_blank"
               rel="noreferrer"
               className="animate-shake-periodic flex items-center justify-between w-full sm:w-auto bg-[#0a1628] hover:bg-black text-white rounded-full pl-7 pr-2 py-2 transition-all active:scale-95 group shadow-lg"

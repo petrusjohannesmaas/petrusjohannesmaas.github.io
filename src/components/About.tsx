@@ -79,7 +79,7 @@ export default function About() {
             </p>
             <div className="flex flex-wrap gap-4 mt-8">
               <a
-                href="https://petrusjohannesmaas.github.io/research-lab/"
+                href="https://research-lab-3xo.pages.dev/"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 bg-[#1d6bf3] hover:bg-[#1558d6] text-white font-bold px-6 py-3 rounded-xl transition-all hover:shadow-lg hover:shadow-blue-500/20 active:scale-[0.98]"

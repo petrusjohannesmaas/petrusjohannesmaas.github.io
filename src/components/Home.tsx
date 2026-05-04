@@ -134,7 +134,7 @@ export default function Home() {
               style={{ animationDelay: '0.5s' }}
             >
               <a
-                href="https://github.com/"
+                href="https://github.com/petrusjohannesmaas"
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-2 text-sm text-[#475569] hover:text-[#1d6bf3] dark:text-slate-400 transition-colors"

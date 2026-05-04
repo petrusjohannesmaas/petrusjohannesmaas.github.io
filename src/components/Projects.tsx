@@ -14,7 +14,7 @@ const PROJECTS: Project[] = [
     description:
       'An immutable, declarative, AI-native operating system designed to turn natural language into real, local actions using Python. Built on top of NixOS with custom Flutter desktop applications.',
     tags: ['AI Agents', 'System Design', 'MCP', 'Linux', 'GTK', 'Flutter', 'Python', 'CI/CD'],
-    link: '#',
+    link: 'https://github.com/petrusjohannesmaas/mercy-os',
     images: ['/mercyos_slide_1.png', '/mercyos_slide_2.png', '/mercyos_slide_3.png'],
   },
   {
@@ -34,7 +34,7 @@ const PROJECTS: Project[] = [
     description:
       'Automated invoice reminder system integrated with customer database, detecting overdue invoices and sending escalating payment notices. Project also includes a sales funnel page with FAQ, lead capture and marketing automations.',
     tags: ['React', 'TypeScript', 'MariaDB', 'Tailwind CSS', 'n8n', 'MailerLite'],
-    link: '#',
+    link: 'https://voltura-solar.pages.dev/',
     images: ['/voltura_slide_1.png', '/voltura_slide_2.png', '/voltura_slide_3.png'],
   },
 ];

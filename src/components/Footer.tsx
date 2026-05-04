@@ -49,7 +49,7 @@ export default function Footer() {
             </h4>
             <div className="flex flex-col gap-3">
               <a
-                href="https://github.com/"
+                href="https://github.com/petrusjohannesmaas"
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-2 text-sm text-slate-600 hover:text-[#1d6bf3] dark:text-slate-400 dark:hover:text-[#4f8ef7] transition-colors"
@@ -57,7 +57,7 @@ export default function Footer() {
                 <i className="fa-brands fa-github" style={{ fontSize: '16px' }}></i> GitHub
               </a>
               <a
-                href="https://upwork.com/"
+                href="https://www.upwork.com/freelancers/~016bc9bd743abc53ca?mp_source=share"
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-2 text-sm text-slate-600 hover:text-[#1d6bf3] dark:text-slate-400 dark:hover:text-[#4f8ef7] transition-colors"
