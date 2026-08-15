@@ -1,0 +1,108 @@
+---
+const quote =
+	'Working together was refreshingly straightforward. The brief came back sharper than we wrote it, the work landed on time, and everything we shipped still holds up a year later.';
+
+const people = [
+	{ name: 'Gemma Nolen', company: 'Google' },
+	{ name: 'Gemma Nolen', company: 'Nike' },
+	{ name: 'Gemma Nolen', company: 'Samsung' },
+	{ name: 'Gemma Nolen', company: 'Apple' },
+	{ name: 'Gemma Nolen', company: 'Adidas' },
+	{ name: 'Gemma Nolen', company: 'Google' },
+];
+---
+
+<section class="testimonials">
+	<div class="container">
+		<h2 class="section-heading">Client Testimonials</h2>
+
+		<div class="grid">
+			{
+				people.map((p) => (
+					<figure class="card">
+						<blockquote class="body">{quote}</blockquote>
+						<figcaption class="who">
+							<img class="avatar" src="/images/avatar.svg" alt="" width="44" height="44" />
+							<div>
+								<p class="stars" aria-label="Rated 5 out of 5">
+									<span aria-hidden="true">★★★★★</span>
+								</p>
+								<p class="name">{p.name}</p>
+								<p class="meta">{p.company}</p>
+							</div>
+						</figcaption>
+					</figure>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.testimonials {
+		padding-block: var(--section-y);
+	}
+
+	.section-heading {
+		margin-bottom: 2.5rem;
+	}
+
+	.grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 1.5rem;
+	}
+
+	.card {
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem;
+		margin: 0;
+		padding: 1.75rem;
+		background: var(--surface);
+	}
+
+	blockquote {
+		margin: 0;
+		flex: 1;
+	}
+
+	.who {
+		display: flex;
+		align-items: center;
+		gap: 0.875rem;
+	}
+
+	.avatar {
+		width: 44px;
+		height: 44px;
+		flex-shrink: 0;
+		border-radius: 50%;
+		object-fit: cover;
+		background: var(--bg);
+	}
+
+	.stars {
+		font-size: 0.75rem;
+		line-height: 1.4;
+		letter-spacing: 0.1em;
+		color: var(--ink);
+	}
+
+	.name {
+		font-size: 0.875rem;
+		font-weight: 700;
+	}
+
+	@media (min-width: 768px) {
+		.grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.grid {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+</style>

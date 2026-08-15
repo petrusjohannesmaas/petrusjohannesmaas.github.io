@@ -1,0 +1,96 @@
+---
+// Portrait is a placeholder until the owner supplies assets.
+const portrait = '/images/placeholder.svg';
+---
+
+<section class="hero" id="about">
+	<div class="container grid">
+		<div class="intro">
+			<p class="eyebrow">Branding | Image making</p>
+			<h1 class="h1">Visual Designer</h1>
+			<p class="body lede">
+				I help brands find a voice and a face — building identities, products and
+				campaigns that stay recognisable wherever they show up.
+			</p>
+			<a class="btn" href="#contact">Contact</a>
+		</div>
+
+		<div class="figure">
+			<img class="arch" src={portrait} alt="" width="520" height="620" />
+			<span class="shape quarter" aria-hidden="true"></span>
+			<span class="shape square" aria-hidden="true"></span>
+		</div>
+	</div>
+</section>
+
+<style>
+	.hero {
+		padding-block: clamp(2rem, 6vw, 3.5rem) var(--section-y);
+	}
+
+	.grid {
+		display: grid;
+		gap: 3rem;
+		align-items: center;
+	}
+
+	.eyebrow {
+		margin-bottom: 1rem;
+	}
+
+	.lede {
+		max-width: 26rem;
+		margin-block: 1.25rem 2rem;
+	}
+
+	.figure {
+		position: relative;
+		/* Keeps the accent shapes anchored to the image, not the column.
+		   The inline inset leaves room for the shapes to overhang without
+		   pushing past the container padding on narrow screens. */
+		width: min(100% - 3rem, 26rem);
+		margin-inline: auto;
+	}
+
+	.arch {
+		width: 100%;
+		aspect-ratio: 5 / 6;
+		object-fit: cover;
+		background: var(--surface);
+		border-radius: 50% 50% 0 0 / 35% 35% 0 0;
+	}
+
+	.shape {
+		position: absolute;
+	}
+
+	/* Coral quarter-circle, top-right. */
+	.quarter {
+		top: 6%;
+		right: -6%;
+		width: clamp(64px, 16%, 104px);
+		aspect-ratio: 1;
+		background: var(--coral);
+		border-radius: 100% 0 0 0;
+	}
+
+	/* Green rounded square, mid-left. */
+	.square {
+		top: 46%;
+		left: -7%;
+		width: clamp(56px, 14%, 88px);
+		aspect-ratio: 1;
+		background: var(--green);
+		border-radius: 10px;
+	}
+
+	@media (min-width: 1024px) {
+		.grid {
+			grid-template-columns: 1.1fr 0.9fr;
+		}
+
+		.figure {
+			width: 100%;
+		}
+	}
+</style>

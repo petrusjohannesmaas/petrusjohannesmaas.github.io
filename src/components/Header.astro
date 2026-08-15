@@ -1,0 +1,147 @@
+---
+const links = [
+	{ label: 'About', href: '#about' },
+	{ label: 'Work', href: '#work' },
+	{ label: 'Contact', href: '#contact' },
+];
+---
+
+<header class="header">
+	<div class="container bar">
+		<a href="/" class="logo">Logo</a>
+
+		<button
+			class="toggle"
+			type="button"
+			aria-label="Menu"
+			aria-expanded="false"
+			aria-controls="site-nav"
+		>
+			<span class="bars" aria-hidden="true"></span>
+		</button>
+
+		<nav id="site-nav" class="nav">
+			<ul>
+				{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+			</ul>
+		</nav>
+	</div>
+</header>
+
+<style>
+	.bar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		padding-block: 1.5rem;
+	}
+
+	.logo {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		font-size: 1.125rem;
+		font-weight: 700;
+	}
+
+	.toggle {
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		margin-right: -0.5rem;
+		background: none;
+		border: none;
+		cursor: pointer;
+	}
+
+	/* Hamburger: middle bar is the element, outer bars are pseudo-elements. */
+	.bars,
+	.bars::before,
+	.bars::after {
+		display: block;
+		width: 22px;
+		height: 2px;
+		background: var(--ink);
+	}
+
+	.bars::before,
+	.bars::after {
+		content: '';
+		position: relative;
+	}
+
+	.bars::before {
+		top: -7px;
+	}
+
+	.bars::after {
+		top: 5px;
+	}
+
+	/* Mobile: nav is a stacked panel below the bar, hidden until toggled. */
+	.nav {
+		flex-basis: 100%;
+		display: none;
+	}
+
+	.nav.open {
+		display: block;
+	}
+
+	.nav ul {
+		list-style: none;
+		margin: 0;
+		padding: 0.5rem 0 0.75rem;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.nav a {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		font-size: 0.9375rem;
+		font-weight: 500;
+	}
+
+	.nav a:hover {
+		opacity: 0.6;
+	}
+
+	@media (min-width: 768px) {
+		.toggle {
+			display: none;
+		}
+
+		.nav,
+		.nav.open {
+			display: block;
+			flex-basis: auto;
+		}
+
+		.nav ul {
+			flex-direction: row;
+			gap: 2rem;
+			padding: 0;
+		}
+	}
+</style>
+
+<script>
+	const toggle = document.querySelector<HTMLButtonElement>('.toggle');
+	const nav = document.querySelector<HTMLElement>('#site-nav');
+
+	toggle?.addEventListener('click', () => {
+		const open = nav?.classList.toggle('open') ?? false;
+		toggle.setAttribute('aria-expanded', String(open));
+	});
+
+	// Close the panel after following an in-page link.
+	nav?.addEventListener('click', (e) => {
+		if ((e.target as HTMLElement).tagName !== 'A') return;
+		nav.classList.remove('open');
+		toggle?.setAttribute('aria-expanded', 'false');
+	});
+</script>

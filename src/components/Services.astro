@@ -1,0 +1,104 @@
+---
+const services = [
+	{
+		title: 'Product Design',
+		body: 'Interfaces designed around how people actually work — researched, prototyped and handed over ready to build.',
+		tone: 'coral',
+	},
+	{
+		title: 'Visual Design',
+		body: 'Identity systems, typography and colour that hold together across every surface a brand lands on.',
+		tone: 'green',
+	},
+	{
+		title: 'Art Direction',
+		body: 'Campaign concepts and image making, from the first mood board through to the final shoot.',
+		tone: 'peach',
+	},
+];
+---
+
+<section class="services">
+	<div class="container grid">
+		{
+			services.map((s) => (
+				<article class="cell">
+					<span class={`shape ${s.tone}`} aria-hidden="true">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+							<path d="M5 12h13M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+						</svg>
+					</span>
+					<h3 class="card-title">{s.title}</h3>
+					<p class="body">{s.body}</p>
+				</article>
+			))
+		}
+	</div>
+</section>
+
+<style>
+	.services {
+		padding-block: var(--section-y);
+	}
+
+	.grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 2.5rem;
+	}
+
+	.cell {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+	}
+
+	.shape {
+		display: grid;
+		place-items: center;
+		width: 90px;
+		height: 90px;
+		margin-bottom: 1.5rem;
+		color: #fff;
+		/* Leaf shape: three round corners, one square. */
+		border-radius: 50% 50% 50% 8px;
+	}
+
+	.shape svg {
+		width: 28px;
+		height: 28px;
+	}
+
+	.coral {
+		background: var(--coral);
+	}
+
+	.green {
+		background: var(--green);
+	}
+
+	.peach {
+		background: var(--peach);
+	}
+
+	.card-title {
+		margin-bottom: 0.75rem;
+	}
+
+	.body {
+		max-width: 18rem;
+	}
+
+	@media (min-width: 768px) {
+		.grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.grid {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+</style>
