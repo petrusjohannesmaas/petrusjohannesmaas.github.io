@@ -1,45 +1,104 @@
 ---
 // Real company assets, rendered monochrome so the band stays quiet.
+// `invert` is for logos that ship with a baked-in dark background — inverting
+// after grayscale turns that black plate white so it sits on the page cleanly.
 const companies = [
-	{ name: 'ZAsync', src: '/zasync_logo.png' },
-	{ name: 'Skottelfire', src: '/skottelfire_logo.png' },
-	{ name: 'Megs', src: '/megs_logo.png' },
-	{ name: 'Connect50', src: '/logo-2.png' },
+	{ name: 'Yieldworx', src: '/images/logos/yieldworx.png', invert: true },
+	{ name: 'Integrigate', src: '/images/logos/integrigate.png', invert: false },
+	{ name: 'Skottelfire', src: '/skottelfire_logo.png', invert: false },
+	{ name: 'Megs', src: '/megs_logo.png', invert: false },
+	{ name: 'Connect50', src: '/logo-2.png', invert: false },
 ];
+
+// The track is rendered twice so the loop can reset seamlessly at -50%.
+const track = [...companies, ...companies];
 ---
 
 <section class="logos">
-	<div class="container row">
-		{companies.map((c) => <img src={c.src} alt={c.name} height="28" />)}
+	<div class="viewport" data-marquee>
+		<ul class="track">
+			{
+				track.map((c, i) => (
+					<li>
+						<img
+							src={c.src}
+							alt={i < companies.length ? c.name : ''}
+							aria-hidden={i >= companies.length ? 'true' : undefined}
+							class:list={[{ invert: c.invert }]}
+							height="56"
+							loading="lazy"
+						/>
+					</li>
+				))
+			}
+		</ul>
 	</div>
 </section>
 
 <style>
 	.logos {
-		padding-block: 2.5rem;
+		padding-block: 3rem;
 	}
 
-	.row {
+	.viewport {
+		overflow: hidden;
+		/* Fade the logos out at both edges so they enter and leave softly. */
+		mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+	}
+
+	.track {
 		display: flex;
 		align-items: center;
-		flex-wrap: wrap;
-		justify-content: center;
-		gap: 1.5rem 2.5rem;
+		gap: clamp(2.5rem, 6vw, 5rem);
+		width: max-content;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		animation: scroll 34s linear infinite;
 	}
 
-	.row img {
-		/* Taller than the 28px spec: these are wordmark lockups with built-in
-		   padding, so they read too small at the nominal height. */
-		height: 40px;
+	.viewport:hover .track {
+		animation-play-state: paused;
+	}
+
+	.track img {
+		height: clamp(40px, 6vw, 56px);
 		width: auto;
+		max-width: none;
 		filter: grayscale(1);
 		opacity: 0.8;
 	}
 
-	@media (min-width: 1024px) {
-		.row {
-			flex-wrap: nowrap;
-			justify-content: space-between;
+	.track img.invert {
+		filter: grayscale(1) invert(1);
+	}
+
+	@keyframes scroll {
+		from {
+			transform: translateX(0);
+		}
+		to {
+			/* Half the track is one full set of logos. */
+			transform: translateX(-50%);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.track {
+			animation: none;
+			flex-wrap: wrap;
+			justify-content: center;
+			width: 100%;
+			gap: 1.5rem 2.5rem;
+		}
+
+		/* Without motion, the duplicated set is just noise. */
+		.track li:nth-child(n + 6) {
+			display: none;
+		}
+
+		.viewport {
+			mask-image: none;
 		}
 	}
 </style>
