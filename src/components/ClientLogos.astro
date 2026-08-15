@@ -2,12 +2,19 @@
 // Real company assets, rendered monochrome so the band stays quiet.
 // `invert` is for logos that ship with a baked-in dark background — inverting
 // after grayscale turns that black plate white so it sits on the page cleanly.
+// `scale` nudges individual lockups so they read at the same optical weight;
+// wide wordmarks need trimming, compact marks need room.
 const companies = [
-	{ name: 'Yieldworx', src: '/images/logos/yieldworx.png', invert: true },
-	{ name: 'Integrigate', src: '/images/logos/integrigate.png', invert: false },
-	{ name: 'Skottelfire', src: '/skottelfire_logo.png', invert: false },
-	{ name: 'Megs', src: '/megs_logo.png', invert: false },
-	{ name: 'Connect50', src: '/logo-2.png', invert: false },
+	{ name: 'Yieldworx', src: '/images/logos/yieldworx.png', invert: true, scale: 0.7 },
+	{ name: 'Integrigate', src: '/images/logos/integrigate.png', invert: false, scale: 1 },
+	{ name: 'Skottelfire', src: '/skottelfire_logo.png', invert: false, scale: 1.4 },
+	{ name: 'Megs', src: '/megs_logo.png', invert: false, scale: 1 },
+	{
+		name: 'Bietjie Magrietjie',
+		src: '/images/logos/bietjie-magrietjie.png',
+		invert: false,
+		scale: 1.15,
+	},
 ];
 
 // The track is rendered twice so the loop can reset seamlessly at -50%.
@@ -25,6 +32,7 @@ const track = [...companies, ...companies];
 							alt={i < companies.length ? c.name : ''}
 							aria-hidden={i >= companies.length ? 'true' : undefined}
 							class:list={[{ invert: c.invert }]}
+							style={`--scale:${c.scale}`}
 							height="56"
 							loading="lazy"
 						/>
@@ -62,7 +70,7 @@ const track = [...companies, ...companies];
 	}
 
 	.track img {
-		height: clamp(40px, 6vw, 56px);
+		height: calc(clamp(40px, 6vw, 56px) * var(--scale, 1));
 		width: auto;
 		max-width: none;
 		filter: grayscale(1);
