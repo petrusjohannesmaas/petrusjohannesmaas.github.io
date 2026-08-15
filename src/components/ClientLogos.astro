@@ -1,19 +1,16 @@
 ---
-// Monochrome wordmark placeholders — swap for real assets in public/images/logos/.
-const logos = ['Google', 'Nike', 'Samsung', 'Apple', 'Adidas'];
+// Real company assets, rendered monochrome so the band stays quiet.
+const companies = [
+	{ name: 'ZAsync', src: '/zasync_logo.png' },
+	{ name: 'Skottelfire', src: '/skottelfire_logo.png' },
+	{ name: 'Megs', src: '/megs_logo.png' },
+	{ name: 'Connect50', src: '/logo-2.png' },
+];
 ---
 
 <section class="logos">
 	<div class="container row">
-		{
-			logos.map((name) => (
-				<img
-					src={`/images/logos/${name.toLowerCase()}.svg`}
-					alt={name}
-					height="28"
-				/>
-			))
-		}
+		{companies.map((c) => <img src={c.src} alt={c.name} height="28" />)}
 	</div>
 </section>
 
@@ -31,8 +28,12 @@ const logos = ['Google', 'Nike', 'Samsung', 'Apple', 'Adidas'];
 	}
 
 	.row img {
-		height: 28px;
+		/* Taller than the 28px spec: these are wordmark lockups with built-in
+		   padding, so they read too small at the nominal height. */
+		height: 40px;
 		width: auto;
+		filter: grayscale(1);
+		opacity: 0.8;
 	}
 
 	@media (min-width: 1024px) {

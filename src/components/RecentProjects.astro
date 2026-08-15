@@ -1,11 +1,23 @@
 ---
 const projects = [
-	'Bloom Identity',
-	'Northwind App',
-	'Studio Poster Series',
-	'Harbour Rebrand',
-	'Field Notes',
-	'Atlas Campaign',
+	{
+		title: 'Mercy-OS',
+		meta: 'AI agents, NixOS, Flutter',
+		image: '/mercyos_slide_1.png',
+		href: 'https://github.com/petrusjohannesmaas/mercy-os',
+	},
+	{
+		title: 'Bietjie Magrietjie',
+		meta: 'React, Cloudflare Workers, MailerLite',
+		image: '/bietjiemagrietjie_slide_1.png',
+		href: 'https://bietjie-magrietjie.pages.dev',
+	},
+	{
+		title: 'Voltura Solar',
+		meta: 'React, MariaDB, n8n',
+		image: '/voltura_slide_1.png',
+		href: 'https://voltura-solar.pages.dev/',
+	},
 ];
 ---
 
@@ -15,11 +27,13 @@ const projects = [
 
 		<div class="grid">
 			{
-				projects.map((title) => (
+				projects.map((p) => (
 					<article class="card">
-						<img src="/images/placeholder.svg" alt="" width="400" height="400" />
-						<h3 class="card-title">{title}</h3>
-						<p class="meta">UI, Art direction</p>
+						<a href={p.href} target="_blank" rel="noreferrer">
+							<img src={p.image} alt={`${p.title} screenshot`} width="400" height="400" />
+							<h3 class="card-title">{p.title}</h3>
+							<p class="meta">{p.meta}</p>
+						</a>
 					</article>
 				))
 			}
@@ -47,6 +61,10 @@ const projects = [
 		aspect-ratio: 1 / 1;
 		object-fit: cover;
 		background: var(--surface);
+	}
+
+	.card a:hover img {
+		opacity: 0.85;
 	}
 
 	.card-title {

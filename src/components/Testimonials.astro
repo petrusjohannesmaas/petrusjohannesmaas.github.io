@@ -1,15 +1,13 @@
 ---
-const quote =
-	'Working together was refreshingly straightforward. The brief came back sharper than we wrote it, the work landed on time, and everything we shipped still holds up a year later.';
+// TODO: replace with real client quotes before publishing. Left deliberately
+// generic — inventing testimonials and attributing them to named companies
+// would be putting words in other people's mouths.
+const quote = 'Client quote goes here — what the work was, and how it landed.';
 
-const people = [
-	{ name: 'Gemma Nolen', company: 'Google' },
-	{ name: 'Gemma Nolen', company: 'Nike' },
-	{ name: 'Gemma Nolen', company: 'Samsung' },
-	{ name: 'Gemma Nolen', company: 'Apple' },
-	{ name: 'Gemma Nolen', company: 'Adidas' },
-	{ name: 'Gemma Nolen', company: 'Google' },
-];
+const people = Array.from({ length: 6 }, () => ({
+	name: 'Client name',
+	company: 'Company',
+}));
 ---
 
 <section class="testimonials">
