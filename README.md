@@ -1,73 +1,16 @@
-# React + TypeScript + Vite
+Here are portfolio site ideas aimed at small/medium local businesses:
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+- **Restaurant / café** — menu, hours, reservations, gallery, delivery links. Very common cold-call target and easy to show visual polish.
+- **Trades (plumber / electrician / HVAC)** — service list, quote request form, service-area map, emergency call button. These businesses often have terrible or no sites.
+- **Dental / medical clinic** — appointment booking, services, staff bios, insurance info. Higher-budget clients.
+- **Law firm / accountant** — practice areas, contact form, credibility-focused design. Conservative but pays well.
+- **Gym / fitness studio** — class schedule, membership tiers, trainer profiles, trial signup.
+- **Salon / barbershop / spa** — booking, price list, gallery, before/after showcase.
+- **Real estate agent** — property listings grid, agent bio, mortgage calculator, lead capture.
+- **Landscaping / cleaning service** — before/after gallery, quote form, service packages.
+- **Auto repair / detailing shop** — services, booking, testimonials, pricing.
+- **Coffee roaster / bakery** — product showcase, online order/preorder, story page.
+- **Photographer / event vendor** — portfolio grid, package pricing, inquiry form.
+- **Veterinary clinic** — appointment booking, services, emergency info, pet care resources.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+If you want a mix that shows range: pick one **visual/gallery-heavy** (restaurant, salon), one **conversion/lead-gen focused** (trades, landscaping), one **booking-driven** (dental, gym), and one **credibility/professional** (law firm, accountant). That covers the main patterns a prospect will care about.

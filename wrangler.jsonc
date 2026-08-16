@@ -1,0 +1,20 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	// Without this file `wrangler versions upload` has no entry point and fails
+	// with "Missing entry-point to Worker script or to assets directory".
+	//
+	// The name must match the Worker in the Cloudflare dashboard or a
+	// Git-triggered build fails.
+	"name": "portfolio",
+	// Not today's date: the workerd binary bundled with wrangler refuses a
+	// compatibility_date newer than the runtime it ships with.
+	"compatibility_date": "2026-08-08",
+	// The site is fully prerendered — there is no Worker script, only the
+	// built output. An assets-only Worker serves it directly.
+	"assets": {
+		"directory": "./dist"
+	},
+	"observability": {
+		"enabled": true
+	}
+}
