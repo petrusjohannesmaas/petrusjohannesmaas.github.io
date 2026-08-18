@@ -1,0 +1,60 @@
+---
+import { promo } from './data';
+---
+
+<section class="promo-wrap">
+	<div class="promo-ticket">
+		<span class="notch notch-left" aria-hidden="true"></span>
+		<span class="notch notch-right" aria-hidden="true"></span>
+		<div class="promo-copy">
+			<p class="promo-kicker">{promo.kicker}</p>
+			<h2>{promo.title}</h2>
+			<div class="people">
+				<div class="avatars">
+					{promo.avatars.map((avatar) => <img src={avatar} alt="" />)}
+				</div>
+				<span>{promo.people}</span>
+			</div>
+		</div>
+		<div class="promo-offer">
+			<div>
+				<strong>{promo.offer}</strong>
+				<div class="stars" aria-label={`${promo.stars} out of 5 stars`}>{'★'.repeat(promo.stars)}</div>
+			</div>
+			<img src={promo.dish} alt="A shared WorldPlate dish" />
+		</div>
+	</div>
+</section>
+
+<style>
+	.promo-wrap { position: relative; z-index: 2; width: min(var(--maxw), calc(100% - 2rem)); margin: -2.5rem auto 0; }
+	.promo-ticket {
+		position: relative;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 2rem;
+		overflow: hidden;
+		padding: clamp(1.4rem, 3vw, 2rem) clamp(1.5rem, 4vw, 3rem);
+		background: var(--glass-light);
+		border: 1px solid var(--text);
+		border-radius: var(--radius);
+		backdrop-filter: blur(var(--blur));
+		color: var(--text-dark);
+	}
+	.notch { position: absolute; top: 50%; width: 28px; height: 28px; border-radius: 50%; background: var(--bg); transform: translateY(-50%); }
+	.notch-left { left: -15px; }
+	.notch-right { right: -15px; }
+	.promo-kicker { margin-bottom: 0.45rem; color: var(--accent); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+	h2 { max-width: 290px; font-family: 'Sora Variable', 'Inter Variable', sans-serif; font-size: clamp(1.3rem, 3vw, 2rem); line-height: 1.12; letter-spacing: -0.055em; }
+	.people { display: flex; align-items: center; gap: 0.75rem; margin-top: 1.2rem; font-size: 0.73rem; font-weight: 700; }
+	.avatars { display: flex; padding-left: 0.5rem; }
+	.avatars img { width: 28px; height: 28px; margin-left: -0.5rem; border: 2px solid var(--glass-light); border-radius: 50%; object-fit: cover; }
+	.promo-offer { display: flex; align-items: center; justify-content: space-between; min-width: 0; }
+	.promo-offer strong { display: block; font-family: 'Sora Variable', 'Inter Variable', sans-serif; font-size: clamp(1.6rem, 4vw, 2.8rem); letter-spacing: -0.08em; }
+	.stars { margin-top: 0.5rem; color: var(--accent); font-size: 0.78rem; letter-spacing: 0.12em; }
+	.promo-offer img { width: 150px; height: 110px; aspect-ratio: 15 / 11; margin: -1rem -1rem -1rem 1rem; border-radius: 50%; object-fit: cover; }
+	@media (max-width: 620px) {
+		.promo-ticket { grid-template-columns: 1fr; gap: 1rem; }
+		.promo-offer { justify-content: flex-start; }
+	}
+</style>

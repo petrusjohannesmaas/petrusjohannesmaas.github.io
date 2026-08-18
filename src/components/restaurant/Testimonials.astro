@@ -1,0 +1,46 @@
+---
+import { testimonials, testimonialsSection } from './data';
+import bracketLeft from './assets/bracket-l.svg';
+import bracketRight from './assets/bracket-r.svg';
+---
+
+<section class="testimonials-section section-wrap">
+	<div class="title-row">
+		<img src={bracketLeft.src} alt="" />
+		<h2>{testimonialsSection.titleLead} <span>{testimonialsSection.titleAccent}</span></h2>
+		<img src={bracketRight.src} alt="" />
+	</div>
+	<div class="testimonial-row">
+		<div class="row-glow" aria-hidden="true"></div>
+		{testimonials.map((testimonial) => (
+			<article class="testimonial-card">
+				<div class="person">
+					<img src={testimonial.avatar} alt="" loading="lazy" />
+					<div>
+						<h3>{testimonial.name}</h3>
+						<div class="stars" aria-label={`${testimonial.stars} out of 5 stars`}>{'★'.repeat(testimonial.stars)}</div>
+					</div>
+				</div>
+				<p class="quote">“{testimonial.quote}”</p>
+			</article>
+		))}
+	</div>
+</section>
+
+<style>
+	.section-wrap { width: min(var(--maxw), calc(100% - 2rem)); margin-inline: auto; }
+	.testimonials-section { padding-block: clamp(2rem, 5vw, 4rem) clamp(5rem, 11vw, 9rem); }
+	.title-row { display: flex; align-items: center; justify-content: center; gap: 1rem; }
+	.title-row img { width: 13px; height: 36px; }
+	.title-row h2 { color: var(--text); font-family: 'Sora Variable', 'Inter Variable', sans-serif; font-size: clamp(1.6rem, 4vw, 2.5rem); letter-spacing: -0.07em; }
+	.title-row h2 span { color: var(--accent); }
+	.testimonial-row { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 3rem; }
+	.row-glow { position: absolute; inset: 15% 15% -10%; z-index: -1; background: radial-gradient(circle, var(--accent), transparent 68%); opacity: 0.11; filter: blur(44px); }
+	.testimonial-card { min-height: 220px; padding: 1.5rem; background: var(--glass-dark); border: 1px solid var(--border); border-radius: var(--radius); }
+	.person { display: flex; align-items: center; gap: 0.75rem; }
+	.person img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
+	.person h3 { color: var(--text); font-size: 0.8rem; }
+	.stars { margin-top: 0.2rem; color: var(--accent); font-size: 0.68rem; letter-spacing: 0.12em; }
+	.quote { margin-top: 2rem; color: var(--text-muted); font-size: 0.86rem; line-height: 1.7; }
+	@media (max-width: 780px) { .testimonial-row { grid-template-columns: 1fr; } .testimonial-card { min-height: auto; } }
+</style>

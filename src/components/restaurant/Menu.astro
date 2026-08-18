@@ -1,0 +1,49 @@
+---
+import { menuItems, menuSection } from './data';
+---
+
+<section id="menu" class="menu-section section-wrap">
+	<div class="section-intro">
+		<div>
+			<p class="eyebrow">{menuSection.eyebrow}</p>
+			<h2>{menuSection.titleLead}<br /><span>{menuSection.titleAccent}</span></h2>
+		</div>
+		<p class="intro-copy">{menuSection.body}</p>
+	</div>
+	<div class="menu-grid">
+		{menuItems.map((item) => (
+			<article class="menu-card">
+				<div class="dish-image">
+					<span class="price-badge">{item.price}</span>
+					<img src={item.img} alt={item.name} loading="lazy" />
+				</div>
+				<div class="menu-details">
+					<h3>{item.name}</h3>
+					<p>{item.desc}</p>
+					<strong>{item.price}</strong>
+				</div>
+			</article>
+		))}
+	</div>
+</section>
+
+<style>
+	.section-wrap { width: min(var(--maxw), calc(100% - 2rem)); margin-inline: auto; }
+	.menu-section { padding-block: clamp(5rem, 11vw, 9rem); }
+	.section-intro { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 2.5rem; }
+	.eyebrow { margin-bottom: 0.65rem; color: var(--accent); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+	h2 { font-family: 'Sora Variable', 'Inter Variable', sans-serif; font-size: clamp(2rem, 5vw, 3.6rem); line-height: 0.98; letter-spacing: -0.075em; color: var(--text); }
+	h2 span { color: var(--accent); }
+	.intro-copy { max-width: 280px; color: var(--text-muted); font-size: 0.88rem; line-height: 1.65; }
+	.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+	.menu-card { overflow: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+	.dish-image { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+	.dish-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 300ms ease; }
+	.menu-card:hover img { transform: scale(1.04); }
+	.price-badge { position: absolute; top: 0.8rem; left: 0.8rem; z-index: 1; padding: 0.45rem 0.65rem; border-radius: var(--radius-pill); background: var(--accent); color: var(--text-dark); font-size: 0.72rem; font-weight: 800; }
+	.menu-details { position: relative; padding: 1.15rem 1.2rem 1.35rem; }
+	.menu-details h3 { margin-bottom: 0.3rem; color: var(--text); font-family: 'Sora Variable', 'Inter Variable', sans-serif; font-size: 1rem; letter-spacing: -0.035em; }
+	.menu-details p { overflow: hidden; color: var(--text-muted); font-size: 0.78rem; text-overflow: ellipsis; white-space: nowrap; }
+	.menu-details strong { position: absolute; right: 1.2rem; bottom: 1.35rem; color: var(--accent); font-size: 0.82rem; }
+	@media (max-width: 600px) { .section-intro { align-items: start; flex-direction: column; } }
+</style>

@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Nav from '../../components/restaurant/Nav.astro';
+import Hero from '../../components/restaurant/Hero.astro';
+import Promo from '../../components/restaurant/Promo.astro';
+import Menu from '../../components/restaurant/Menu.astro';
+import Featured from '../../components/restaurant/Featured.astro';
+import Testimonials from '../../components/restaurant/Testimonials.astro';
+import Chefs from '../../components/restaurant/Chefs.astro';
+import Footer from '../../components/restaurant/Footer.astro';
+---
+
+<BaseLayout title="WorldPlate | Taste the world" description="WorldPlate serves bold recipes, honest ingredients, and the warm energy of a table shared with good people.">
+	<Nav />
+	<main>
+		<Hero />
+		<Promo />
+		<Menu />
+		<Featured />
+		<Testimonials />
+		<Chefs />
+	</main>
+	<Footer />
+</BaseLayout>
