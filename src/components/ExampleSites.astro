@@ -1,0 +1,126 @@
+---
+// Demo sites for cold outreach: one card per business type, each linking to the
+// example build at /examples/<slug>. Icons come from lucide-astro, which renders
+// inline SVG at build time — no client-side icon font or runtime JS.
+import {
+	Camera,
+	Car,
+	Coffee,
+	Dumbbell,
+	House,
+	Leaf,
+	PawPrint,
+	Scale,
+	Scissors,
+	Stethoscope,
+	UtensilsCrossed,
+	Wrench,
+} from 'lucide-astro';
+
+const examples = [
+	{ name: 'Restaurant & Café', slug: 'restaurant', icon: UtensilsCrossed },
+	{ name: 'Trades & Contractors', slug: 'trades', icon: Wrench },
+	{ name: 'Dental & Medical', slug: 'dental', icon: Stethoscope },
+	{ name: 'Law & Accounting', slug: 'legal', icon: Scale },
+	{ name: 'Gym & Fitness', slug: 'gym', icon: Dumbbell },
+	{ name: 'Salon & Spa', slug: 'salon', icon: Scissors },
+	{ name: 'Real Estate', slug: 'real-estate', icon: House },
+	{ name: 'Landscaping & Cleaning', slug: 'landscaping', icon: Leaf },
+	{ name: 'Auto Repair & Detailing', slug: 'auto', icon: Car },
+	{ name: 'Bakery & Coffee Roaster', slug: 'bakery', icon: Coffee },
+	{ name: 'Photography & Events', slug: 'photography', icon: Camera },
+	{ name: 'Veterinary Clinic', slug: 'veterinary', icon: PawPrint },
+];
+---
+
+<section class="examples" id="examples">
+	<div class="container">
+		<h2 class="section-heading">Example Sites</h2>
+		<p class="body intro">
+			Ready-made site designs by industry. Pick the one closest to your business and see what
+			yours could look like.
+		</p>
+
+		<div class="grid">
+			{
+				examples.map(({ name, slug, icon: Icon }) => (
+					<a class="cell" href={`/examples/${slug}`}>
+						<span class="icon" aria-hidden="true">
+							<Icon size={24} stroke-width={1.75} />
+						</span>
+						<span class="name">{name}</span>
+					</a>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.examples {
+		padding-block: var(--section-y);
+	}
+
+	.intro {
+		max-width: 44ch;
+		margin: 1rem auto 2.5rem;
+		text-align: center;
+	}
+
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 1rem;
+	}
+
+	.cell {
+		display: flex;
+		align-items: center;
+		gap: 0.875rem;
+		min-height: 72px;
+		padding: 1rem 1.125rem;
+		border: 1px solid var(--line);
+		border-radius: 6px;
+		background: var(--bg);
+		font-weight: 600;
+	}
+
+	.cell:hover {
+		background: var(--surface);
+		border-color: var(--ink);
+	}
+
+	.icon {
+		display: grid;
+		place-items: center;
+		flex: 0 0 auto;
+		width: 40px;
+		height: 40px;
+		color: var(--coral);
+		background: var(--surface);
+		/* Same leaf silhouette as the service shapes, at a smaller scale. */
+		border-radius: 50% 50% 50% 6px;
+	}
+
+	.cell:hover .icon {
+		color: #fff;
+		background: var(--coral);
+	}
+
+	.name {
+		font-size: 0.875rem;
+		line-height: 1.3;
+	}
+
+	@media (min-width: 768px) {
+		.grid {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.grid {
+			grid-template-columns: repeat(4, 1fr);
+		}
+	}
+</style>

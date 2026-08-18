@@ -1,0 +1,157 @@
+---
+// Paid client engagements only. Each card carries the project name, a short
+// write-up of the work, the client's logo, and a clickable screenshot that opens
+// the live site. `invert` matches the logo band: logos that ship with a baked-in
+// dark plate get inverted so they sit cleanly on the card.
+const clients = [
+	{
+		title: 'Integrigate',
+		body: 'Built the marketing site and provisioned the VPS behind it, then set up a self-hosted CRM so enquiries land in a pipeline instead of an inbox.',
+		logo: '/images/logos/integrigate.png',
+		logoScale: 1,
+		invert: false,
+		image: '/images/projects/integrigate.png',
+		href: 'https://integrigate.com',
+	},
+	{
+		title: 'Bietjie Magrietjie',
+		body: 'A React storefront and blog for an author, with checkout, lead capture and MailerLite automations running on Cloudflare Workers.',
+		logo: '/images/logos/bietjie-magrietjie.png',
+		logoScale: 1.15,
+		invert: false,
+		image: '/images/projects/bietjie-magrietjie.png',
+		href: 'https://bietjie-magrietjie.pages.dev',
+	},
+	{
+		title: 'Yieldworx',
+		body: 'Site build plus the sysadmin work around it — hosting, domain and email setup, and the integrations that connect the site to the tools the business already runs on.',
+		logo: '/images/logos/yieldworx.png',
+		logoScale: 0.7,
+		invert: true,
+		image: '/images/projects/yieldworx.png',
+		href: 'https://yieldworx.xyz',
+	},
+];
+---
+
+<section class="client-work" id="work">
+	<div class="container">
+		<h2 class="section-heading">Client Work</h2>
+
+		<div class="grid">
+			{
+				clients.map((c) => (
+					<article class="card">
+						<h3 class="card-title">{c.title}</h3>
+						<p class="body">{c.body}</p>
+
+						<img
+							class:list={['logo', { invert: c.invert }]}
+							src={c.logo}
+							alt={`${c.title} logo`}
+							style={`--scale:${c.logoScale}`}
+							height="40"
+							loading="lazy"
+						/>
+
+						<a class="shot" href={c.href} target="_blank" rel="noreferrer">
+							<img
+								src={c.image}
+								alt={`Screenshot of the ${c.title} site`}
+								width="640"
+								height="400"
+								loading="lazy"
+							/>
+							<span class="visit">Visit site</span>
+						</a>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.client-work {
+		padding-block: var(--section-y);
+	}
+
+	.section-heading {
+		margin-bottom: 2.5rem;
+	}
+
+	.grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 1.75rem;
+	}
+
+	.card {
+		display: flex;
+		flex-direction: column;
+		padding: 1.75rem;
+		border: 1px solid var(--line);
+		border-radius: 6px;
+	}
+
+	.card-title {
+		margin-bottom: 0.625rem;
+	}
+
+	.logo {
+		height: calc(40px * var(--scale, 1));
+		width: auto;
+		margin-block: 1.5rem 1.25rem;
+		filter: grayscale(1);
+		opacity: 0.8;
+	}
+
+	.logo.invert {
+		filter: grayscale(1) invert(1);
+	}
+
+	/* Pushes the screenshot to the bottom so cards line up despite uneven copy. */
+	.shot {
+		position: relative;
+		display: block;
+		margin-top: auto;
+		overflow: hidden;
+		border-radius: 4px;
+		background: var(--surface);
+	}
+
+	.shot img {
+		width: 100%;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
+		object-position: top center;
+	}
+
+	.shot:hover img {
+		opacity: 0.85;
+	}
+
+	.visit {
+		position: absolute;
+		inset-inline-start: 0.625rem;
+		inset-block-end: 0.625rem;
+		padding: 0.375rem 0.75rem;
+		border-radius: 4px;
+		background: var(--btn);
+		color: var(--btn-text);
+		font-size: 0.75rem;
+		font-weight: 600;
+		opacity: 0;
+	}
+
+	.shot:hover .visit,
+	.shot:focus-visible .visit {
+		opacity: 1;
+	}
+
+	@media (min-width: 768px) {
+		.grid {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+</style>
