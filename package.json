@@ -1,0 +1,16 @@
+{
+  "name": "portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "dev:https": "dev-https 8113 -- astro dev"
+  },
+  "dependencies": {
+    "astro": "^5.1.5"
+  }
+}

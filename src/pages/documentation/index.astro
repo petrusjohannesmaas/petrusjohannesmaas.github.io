@@ -1,0 +1,180 @@
+---
+import Header from '../../components/Header.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import DocCard from '../../components/DocCard.astro';
+import { getDocs, tagCounts } from '../../utils/docs';
+import '../../styles/styles.css';
+import '../../styles/documentation.css';
+
+const docs = await getDocs();
+const tags = tagCounts(docs);
+const VISIBLE_TAGS = 12;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <Header title="Documentation | Petrus Johannes Maas" />
+  <body>
+    <div class="content">
+      <Sidebar selectedItem="documentation" />
+      <nav class="main">
+        <div class="container">
+          <div class="content-container">
+            <div class="page-header">
+              <h1>Documentation</h1>
+              <div class="back-nav-container">
+                <a href="/" class="back-nav-button w-inline-block" aria-label="Back">
+                  <img src="/assets/back.svg" loading="lazy" alt="" class="back-nav-img" />
+                  <span class="back-nav-label">Back</span>
+                </a>
+              </div>
+            </div>
+            <p class="lead">
+              Guides, project logs and deployment walkthroughs from my research lab. Search by keyword or filter by tag.
+            </p>
+
+            <div class="doc-tools">
+              <div class="doc-search">
+                <input
+                  id="doc-search"
+                  type="search"
+                  placeholder="Search documentation"
+                  aria-label="Search documentation"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="doc-controls">
+                <button type="button" class="button doc-btn" id="doc-sort" aria-label="Toggle sort order">
+                  <img src="/assets/sort-down.svg" loading="lazy" alt="" class="doc-btn-icon" id="doc-sort-icon" />
+                  <span id="doc-sort-label">Newest first</span>
+                </button>
+                <button type="button" class="button doc-btn" id="doc-view" aria-label="Toggle grid or list view">
+                  <img src="/assets/list.svg" loading="lazy" alt="" class="doc-btn-icon" id="doc-view-icon" />
+                  <span id="doc-view-label">List view</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="mini-label-white">Tags</div>
+              <div class="chips-container" id="doc-tags">
+                {tags.map(([tag, count], index) => (
+                  <button
+                    type="button"
+                    class="single-chip small-chip tag-chip"
+                    data-tag={tag.toLowerCase()}
+                    hidden={index >= VISIBLE_TAGS}
+                    data-more={index >= VISIBLE_TAGS ? '' : undefined}
+                    aria-pressed="false"
+                  >
+                    {tag} <span class="tag-count">{count}</span>
+                  </button>
+                ))}
+                <button type="button" class="single-chip small-chip tag-chip tag-more" id="doc-tags-more">
+                  Show all tags
+                </button>
+              </div>
+            </div>
+
+            <div class="doc-status">
+              <span id="doc-count">{docs.length} documents</span>
+              <button type="button" class="doc-clear" id="doc-clear" hidden>Clear filters</button>
+            </div>
+
+            <section class="doc-grid" id="doc-grid">
+              {docs.map((doc) => <DocCard doc={doc} />)}
+            </section>
+            <p id="doc-empty" class="doc-empty" hidden>No documents match your search.</p>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <script>
+      const grid = document.getElementById('doc-grid')!;
+      const cards = [...grid.querySelectorAll<HTMLElement>('.doc-card')];
+      const input = document.getElementById('doc-search') as HTMLInputElement;
+      const count = document.getElementById('doc-count')!;
+      const empty = document.getElementById('doc-empty')!;
+      const clear = document.getElementById('doc-clear')!;
+      const sortBtn = document.getElementById('doc-sort')!;
+      const sortLabel = document.getElementById('doc-sort-label')!;
+      const sortIcon = document.getElementById('doc-sort-icon') as HTMLImageElement;
+      const viewBtn = document.getElementById('doc-view')!;
+      const viewLabel = document.getElementById('doc-view-label')!;
+      const viewIcon = document.getElementById('doc-view-icon') as HTMLImageElement;
+      const moreBtn = document.getElementById('doc-tags-more')!;
+      const chips = [...document.querySelectorAll<HTMLButtonElement>('#doc-tags .tag-chip[data-tag]')];
+
+      const active = new Set<string>();
+      let newestFirst = true;
+      let showAllTags = false;
+
+      // Read the starting state from the address, so a filtered view can be linked.
+      const params = new URLSearchParams(location.search);
+      input.value = params.get('q') ?? '';
+      params.getAll('tag').forEach((t) => active.add(t.toLowerCase()));
+
+      function apply() {
+        const q = input.value.trim().toLowerCase();
+        const words = q.split(/\s+/).filter(Boolean);
+        let shown = 0;
+        for (const card of cards) {
+          const tags = (card.dataset.tags ?? '').split('|');
+          const text = card.dataset.search ?? '';
+          const okText = words.every((w) => text.includes(w));
+          const okTags = [...active].every((t) => tags.includes(t));
+          const visible = okText && okTags;
+          card.hidden = !visible;
+          if (visible) shown++;
+        }
+        const ordered = [...cards].sort((a, b) => {
+          const d = Date.parse(a.dataset.date!) - Date.parse(b.dataset.date!);
+          return newestFirst ? -d : d;
+        });
+        ordered.forEach((c) => grid.appendChild(c));
+
+        for (const chip of chips) {
+          const on = active.has(chip.dataset.tag!);
+          chip.classList.toggle('is-active', on);
+          chip.setAttribute('aria-pressed', String(on));
+          if (chip.hasAttribute('data-more')) chip.hidden = !(showAllTags || on);
+        }
+        moreBtn.textContent = showAllTags ? 'Show fewer tags' : 'Show all tags';
+
+        count.textContent = `${shown} ${shown === 1 ? 'document' : 'documents'}`;
+        empty.hidden = shown !== 0;
+        clear.hidden = !q && active.size === 0;
+
+        const next = new URLSearchParams();
+        if (q) next.set('q', q);
+        active.forEach((t) => next.append('tag', t));
+        const qs = next.toString();
+        history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
+      }
+
+      input.addEventListener('input', apply);
+      chips.forEach((chip) =>
+        chip.addEventListener('click', () => {
+          const t = chip.dataset.tag!;
+          active.has(t) ? active.delete(t) : active.add(t);
+          apply();
+        })
+      );
+      moreBtn.addEventListener('click', () => { showAllTags = !showAllTags; apply(); });
+      clear.addEventListener('click', () => { input.value = ''; active.clear(); apply(); });
+      sortBtn.addEventListener('click', () => {
+        newestFirst = !newestFirst;
+        sortLabel.textContent = newestFirst ? 'Newest first' : 'Oldest first';
+        sortIcon.src = newestFirst ? '/assets/sort-down.svg' : '/assets/sort-up.svg';
+        apply();
+      });
+      viewBtn.addEventListener('click', () => {
+        const list = grid.classList.toggle('is-list');
+        viewLabel.textContent = list ? 'Grid view' : 'List view';
+        viewIcon.src = list ? '/assets/grid.svg' : '/assets/list.svg';
+      });
+      apply();
+    </script>
+  </body>
+</html>

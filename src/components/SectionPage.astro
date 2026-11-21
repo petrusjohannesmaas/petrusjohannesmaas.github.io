@@ -1,0 +1,70 @@
+---
+import Header from './Header.astro';
+import Sidebar from './Sidebar.astro';
+import type { Section } from '../data/layout';
+import '../styles/styles.css';
+
+interface Props {
+  section: Section;
+}
+const { section } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <Header title={`${section.title} | Petrus Johannes Maas`} />
+  <body>
+    <div class="content">
+      <Sidebar selectedItem={section.slug} />
+      <nav class="main">
+        <div class="container">
+          <div class="content-container">
+            <div class="page-header">
+              <h1>{section.title}</h1>
+              <div class="back-nav-container">
+                <a href="/" class="back-nav-button w-inline-block" aria-label="Back">
+                  <img src="/assets/back.svg" loading="lazy" alt="" class="back-nav-img" />
+                  <span class="back-nav-label">Back</span>
+                </a>
+              </div>
+            </div>
+            {section.note && <p class="lead">{section.note}</p>}
+            <section class="items-container">
+              <div class="resouce-items">
+                {section.items.map((item) => (
+                  <div class="single-item">
+                    <h3>{item.title}</h3>
+                    {item.desc && <p>{item.desc}</p>}
+                    {item.tech && (
+                      <>
+                        <div class="mini-label-white">Technologies &amp; tools</div>
+                        <div class="chips-container">
+                          {item.tech.map((t) => <div class="single-chip">{t}</div>)}
+                        </div>
+                      </>
+                    )}
+                    {item.children && (
+                      <div class="sub-items">
+                    {item.children.map((child) => (
+                      <div class="single-item sub-item">
+                        <h4>{child.title}</h4>
+                        {child.desc && <p>{child.desc}</p>}
+                        {child.tech && (
+                          <div class="chips-container">
+                            {child.tech.map((t) => <div class="single-chip">{t}</div>)}
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </section>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </body>
+</html>

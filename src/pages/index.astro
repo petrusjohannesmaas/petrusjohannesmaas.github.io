@@ -1,0 +1,64 @@
+---
+import Header from "../components/Header.astro";
+import Sidebar from "../components/Sidebar.astro";
+import { sections } from '../data/layout';
+import '../styles/styles.css'
+---
+
+
+<!DOCTYPE html>
+<html
+>
+  <Header title="Petrus Johannes Maas" />
+  <body>
+    <div class="content">
+      <Sidebar selectedItem="home" />
+      <nav class="main">
+        <div class="container">
+          <main class="fold-content-container">
+            <div class="fold-content">
+              <h1>Hi, I'm Petrus.<br />I build things for the web.</h1>
+              <p class="lead">
+                Experienced backend developer and cloud architect. A proactive team member dedicated to continuous learning, problem-solving, and aiding teammates in achieving quicker outcomes.
+              </p>
+            </div>
+            <div class="home-actions">
+              <a
+                href="https://www.linkedin.com/in/petrus-maas/"
+                class="button button-with-icon w-button"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img src="/assets/linkedin.svg" loading="lazy" alt="" class="button-icon" />
+                LinkedIn
+              </a>
+              <a href="mailto:sam@overview.co.il	" class="button w-button">Contact</a>
+            </div>
+          </main>
+          <div class="projects-section">
+            {sections.map((section) => (
+              <a href={`/${section.slug}`} class="projects-container">
+                <div class="single-projects-category">
+                  <div class="projects-category-image-container">
+                    <img src={`/assets/${section.icon}`} loading="lazy" alt="" class="projects-category-image" />
+                  </div>
+                </div>
+                <div class="single-projects-content">
+                  <h4>{section.title}</h4>
+                  <div class="tech-tools-container">
+                    <div class="chips-container chips-container-small-width">
+                      {section.note && <div class="single-chip small-chip">{section.note}</div>}
+                      {section.items.map((item) => <div class="single-chip small-chip">{item.title}</div>)}
+                    </div>
+                  </div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!--[if lte IE 9]><script src="//cdnjs.cloudflare.com/ajax/libs/placeholders/3.0.2/placeholders.min.js"></script><![endif]-->
+  </body>
+</html>

@@ -1,0 +1,74 @@
+---
+import { navigation } from '../data/layout';
+
+const { selectedItem } = Astro.props;
+---
+
+<aside
+  data-animation="default"
+  data-collapse="medium"
+  data-duration="400"
+  data-easing="ease"
+  data-easing2="ease"
+  role="banner"
+  class="sidebar w-nav"
+>
+  <div class="nav-content">
+    <a href="/" class="w-nav-brand" aria-label="home">
+      <div class="niv-data">
+        <img
+          src="/assets/avatar.png"
+          loading="eager"
+          alt="Profile picture"
+          class="niv-image"
+        />
+        <div>
+          <div class="label-white">Petrus Johannes Maas</div>
+          <div class="label-gray">Software Engineer</div>
+        </div>
+      </div>
+    </a>
+
+    <nav role="navigation" class="w-nav-menu">
+      {navigation.map((item) => (
+        <a
+          href={item.href}
+          class={`nav-link-container w-inline-block ${selectedItem === item.slug ? 'w--current' : ''}`}
+          aria-current={selectedItem === item.slug ? 'page' : undefined}
+        >
+          <img src={`/assets/${item.icon}`} loading="eager" alt="" class="nav-link-image" />
+          <div>{item.title}</div>
+        </a>
+      ))}
+    </nav>
+
+    <div
+      class="navbar-icon-button w-nav-button"
+      style="-webkit-user-select: text;"
+      aria-label="menu"
+      role="button"
+      tabindex="0"
+    >
+      <img
+        src="/assets/menu.svg"
+        loading="eager"
+        alt=""
+        class="navbar-icon"
+      />
+    </div>
+  </div>
+
+  <script>
+    import { setupNav } from '../scripts/nav.js';
+    
+    let cleanup;
+    document.addEventListener('astro:page-load', () => {
+      if (cleanup) cleanup();
+      cleanup = setupNav();
+    });
+
+    document.addEventListener('astro:before-swap', () => {
+      if (cleanup) cleanup();
+    });
+  </script>
+</aside>

@@ -1,0 +1,27 @@
+---
+import { formatDate, readingTime, type Doc } from '../utils/docs';
+
+interface Props {
+  doc: Doc;
+}
+const { doc } = Astro.props;
+const { title, description, tags, date } = doc.data;
+const search = [title, description, ...tags].join(' ').toLowerCase();
+---
+
+<article
+  class="doc-card"
+  data-search={search}
+  data-tags={tags.map((t) => t.toLowerCase()).join('|')}
+  data-date={date.toISOString()}
+>
+  <div class="chips-container doc-card-tags">
+    {tags.slice(0, 3).map((t) => <span class="single-chip small-chip">{t}</span>)}
+  </div>
+  <h3><a href={`/documentation/${doc.id}`}>{title}</a></h3>
+  <p class="doc-card-desc">{description}</p>
+  <div class="doc-meta">
+    <span>{formatDate(date)}</span>
+    <span>{readingTime(doc.body)} min read</span>
+  </div>
+</article>

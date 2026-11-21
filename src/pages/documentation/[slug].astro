@@ -1,0 +1,55 @@
+---
+import { render } from 'astro:content';
+import Header from '../../components/Header.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import { formatDate, getDocs, readingTime } from '../../utils/docs';
+import '../../styles/styles.css';
+import '../../styles/documentation.css';
+
+export async function getStaticPaths() {
+  const docs = await getDocs();
+  return docs.map((doc) => ({ params: { slug: doc.id }, props: { doc } }));
+}
+
+const { doc } = Astro.props;
+const { Content } = await render(doc);
+const { title, date, tags, description } = doc.data;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <Header title={`${title} | Documentation`} />
+  <body>
+    <div class="content">
+      <Sidebar selectedItem="documentation" />
+      <nav class="main">
+        <div class="container">
+          <div class="content-container">
+            <div class="page-header">
+              <h1 class="doc-title">{title}</h1>
+              <div class="back-nav-container">
+                <a href="/documentation" class="back-nav-button w-inline-block" aria-label="Back to all documentation">
+                  <img src="/assets/back.svg" loading="lazy" alt="" class="back-nav-img" />
+                  <span class="back-nav-label">All documentation</span>
+                </a>
+              </div>
+            </div>
+            <p class="lead">{description}</p>
+            <div class="chips-container">
+              {tags.map((t) => (
+                <a class="single-chip small-chip tag-chip" href={`/documentation?tag=${encodeURIComponent(t.toLowerCase())}`}>{t}</a>
+              ))}
+            </div>
+            <div class="doc-meta">
+              <span>{formatDate(date)}</span>
+              <span>{readingTime(doc.body)} min read</span>
+            </div>
+            <article class="markdown-content">
+              <Content />
+            </article>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </body>
+</html>
