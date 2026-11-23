@@ -19,8 +19,8 @@ export const home = { slug: 'home', title: 'Home', href: '/', icon: 'home.svg' }
 
 export const sections: Section[] = [
   {
-    slug: 'corporate',
-    title: 'Corporate',
+    slug: 'web',
+    title: 'Web',
     icon: 'browser.svg',
     items: [
       {
@@ -29,18 +29,14 @@ export const sections: Section[] = [
         tech: ['Astro', 'React', 'Cloudflare Workers', 'D1', 'Playwright'],
       },
       {
-        title: 'Mercy OS',
-        desc: 'A framework that lets an organisation give employees AI agents on company data and infrastructure. It controls who can use each agent, what it can reach, and records every request and action. Under active development.',
-      },
-      {
         title: 'LTM Solutions',
         desc: 'A certificate portal. Staff declare a batch from an on-screen attendance register, generate draft certificates, and a supervisor approves them before they are delivered as one PDF.',
         tech: ['Django'],
       },
       {
-        title: 'Basis suite',
-        desc: 'Five small REST APIs for CRM, HR, project management, help desk and inventory, kept as building blocks for client work.',
-        tech: ['Rust', 'axum', 'SQLite', 'OpenAPI'],
+        title: 'Yieldworx',
+        desc: 'A marketing site for a digital asset yield platform. It explains ETH staking, token vaults and stablecoin products to financial service providers, advisors and family offices.',
+        tech: ['Astro', 'GSAP', 'anime.js', 'Cloudflare Pages'],
       },
     ],
   },
@@ -50,34 +46,54 @@ export const sections: Section[] = [
     icon: 'code.svg',
     items: [
       {
-        title: 'Toesig',
-        desc: 'Uptime monitoring. A Worker checks up to 20 web addresses, pushes a phone alert when one goes down, and a desktop app shows uptime and response times.',
-        tech: ['Tauri', 'Svelte', 'Cloudflare Workers', 'D1'],
+        title: 'Knipmes',
+        desc: 'One window of small system tools: ping and traceroute, processes, network info, services, toolchains, and timers and cron.',
+        tech: ['Tauri 2', 'Svelte 5', 'Rust'],
       },
       {
-        title: 'Freelance suite',
+        title: 'Personal suite',
+        tech: ['Tauri 2', 'Svelte 5', 'Tailwind', 'SQLite', 'CodeMirror', 'TypeScript'],
         children: [
           {
-            title: 'Zaimu',
-            desc: 'A personal money diary based on the Kakeibo method. Entries go into Need, Want, Saving or Surprise envelopes, and savings fund a wishlist.',
-            tech: ['Tauri 2', 'Svelte 5', 'Tailwind'],
+            title: 'Allies',
+            desc: 'A private contact keeper for one person on one machine. It holds what you know about each person, what you did together, reminders and a journal. Nothing leaves the computer.',
+          },
+          {
+            title: 'Shorui',
+            desc: 'A minimal markdown editor with rich and code modes. It saves exactly what you typed.',
           },
           {
             title: 'Taskflow',
             desc: 'A time tracker with Todoist tasks, daily routines, a weekly tracker and reports. Work in progress.',
-            tech: ['Tauri 2', 'Svelte 5', 'Tailwind'],
           },
           {
-            title: 'Allies',
-            desc: 'A private contact keeper for one person on one machine. It holds what you know about each person, what you did together, reminders and a journal. Nothing leaves the computer.',
-            tech: ['Tauri 2', 'Svelte 5', 'Tailwind', 'SQLite'],
+            title: 'Zaimu',
+            desc: 'A personal money diary based on the Kakeibo method. Entries go into Need, Want, Saving or Surprise envelopes, and savings fund a wishlist.',
           },
         ],
       },
       {
-        title: 'Knipmes',
-        desc: 'One window of small system tools: ping and traceroute, processes, network info, services, toolchains, and timers and cron.',
-        tech: ['Tauri 2', 'Svelte 5', 'Rust'],
+        title: 'Toesig',
+        desc: 'Uptime monitoring. A Worker checks up to 20 web addresses, pushes a phone alert when one goes down, and a desktop app shows uptime and response times.',
+        tech: ['Tauri', 'Svelte', 'Cloudflare Workers', 'D1'],
+      },
+    ],
+  },
+  {
+    slug: 'mobile',
+    title: 'Mobile',
+    icon: 'smartphone.svg',
+    items: [
+      {
+        title: 'Asphalt',
+        desc: 'A guided app for preparing a motor accident insurance claim. It captures the incident, the people and vehicles involved, evidence and a final review, then produces a PDF claim pack the driver submits through their insurer.',
+        tech: ['Flutter', 'Go', 'Kubernetes'],
+      },
+      { title: 'Fit Check' },
+      {
+        title: 'Tickly',
+        desc: 'An API-first helpdesk ticketing system. Requesters submit tickets from a Flutter app, and a Go backend validates, routes and tracks each ticket through its lifecycle.',
+        tech: ['Flutter', 'Go', 'Kubernetes'],
       },
     ],
   },
@@ -91,16 +107,7 @@ export const sections: Section[] = [
         desc: 'A caching server that forwards requests to an origin server and stores the responses in a file.',
         tech: ['Go'],
       },
-      {
-        title: 'Encrypted DB Scripts',
-        desc: 'A Bash script that backs up a SQLite database with AES-256 encryption, ready to automate with cron.',
-        tech: ['Bash', 'OpenSSL', 'SQLite', 'cron'],
-      },
-      {
-        title: 'Shorui',
-        desc: 'A minimal markdown editor with rich and code modes. It saves exactly what you typed.',
-        tech: ['Tauri 2', 'Svelte 5', 'CodeMirror', 'TypeScript'],
-      },
+      { title: 'Esque' },
       {
         title: 'Server utilities',
         desc: 'Scripts for benchmarking, testing and hardening Linux servers.',

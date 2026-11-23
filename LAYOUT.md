@@ -1,34 +1,40 @@
 ## Navigation:
 
 1. Home
-2. Corporate
+2. Web
 3. Desktop applications
-4. Tools
-5. Documentation
+4. Mobile
+5. Tools
+6. Documentation
 
-## Corporate:
+## Web:
 
 1. Integrigate
-2. Mercy OS
-3. LTM Solutions
-4. Basis suite
+2. LTM Solutions
+3. Yieldworx
 
 ## Desktop applications
 
-1. Toesig
-2. Freelance suite
+1. Knipmes
+2. Personal suite
 
-   1. Zaimu
-   2. Taskflow
-   3. Allies
-3. Knipmes
+   1. Allies
+   2. Shorui
+   3. Taskflow
+   4. Zaimu
+3. Toesig
+
+## Mobile
+
+1. Asphalt
+2. Fit Check
+3. Tickly
 
 ## Tools
 
 1. Caching proxy
-2. Encrypted DB Scripts
-3. Shorui
-4. Server utilities
+2. Esque
+3. Server utilities
 
 ## Documentation
 

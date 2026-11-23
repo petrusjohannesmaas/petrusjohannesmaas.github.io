@@ -12,7 +12,7 @@ const { section } = Astro.props;
 
 <!DOCTYPE html>
 <html lang="en">
-  <Header title={`${section.title} | Petrus Johannes Maas`} />
+  <Header title={`${section.title} | Petrus J. Maas`} />
   <body>
     <div class="content">
       <Sidebar selectedItem={section.slug} />
@@ -35,14 +35,6 @@ const { section } = Astro.props;
                   <div class="single-item">
                     <h3>{item.title}</h3>
                     {item.desc && <p>{item.desc}</p>}
-                    {item.tech && (
-                      <>
-                        <div class="mini-label-white">Technologies &amp; tools</div>
-                        <div class="chips-container">
-                          {item.tech.map((t) => <div class="single-chip">{t}</div>)}
-                        </div>
-                      </>
-                    )}
                     {item.children && (
                       <div class="sub-items">
                     {item.children.map((child) => (
@@ -57,6 +49,14 @@ const { section } = Astro.props;
                       </div>
                     ))}
                       </div>
+                    )}
+                    {item.tech && (
+                      <>
+                        <div class="mini-label-white">Technologies &amp; tools</div>
+                        <div class="chips-container">
+                          {item.tech.map((t) => <div class="single-chip">{t}</div>)}
+                        </div>
+                      </>
                     )}
                   </div>
                 ))}
