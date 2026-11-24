@@ -23,16 +23,16 @@ const { title, date, tags, description } = doc.data;
     <div class="content">
       <Sidebar selectedItem="documentation" />
       <nav class="main">
+        <div class="page-back back-nav-container">
+          <a href="/documentation" class="back-nav-button w-inline-block" aria-label="Back to all documentation">
+            <img src="/assets/back.svg" loading="lazy" alt="" class="back-nav-img" />
+            <span class="back-nav-label">All documentation</span>
+          </a>
+        </div>
         <div class="container">
           <div class="content-container">
             <div class="page-header">
               <h1 class="doc-title">{title}</h1>
-              <div class="back-nav-container">
-                <a href="/documentation" class="back-nav-button w-inline-block" aria-label="Back to all documentation">
-                  <img src="/assets/back.svg" loading="lazy" alt="" class="back-nav-img" />
-                  <span class="back-nav-label">All documentation</span>
-                </a>
-              </div>
             </div>
             <p class="lead">{description}</p>
             <div class="chips-container">

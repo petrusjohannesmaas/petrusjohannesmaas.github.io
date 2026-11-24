@@ -14,20 +14,28 @@ const { selectedItem } = Astro.props;
   class="sidebar w-nav"
 >
   <div class="nav-content">
-    <a href="/" class="w-nav-brand" aria-label="home">
-      <div class="niv-data">
+    <div class="niv-data">
+      <a href="/" class="niv-avatar" aria-label="home">
         <img
           src="/assets/avatar.png"
           loading="eager"
           alt="Profile picture"
           class="niv-image"
         />
-        <div>
-          <div class="label-white">Petrus J. Maas</div>
-          <div class="label-gray"><span role="img" aria-label="South Africa">🇿🇦</span> Software Developer</div>
-        </div>
+      </a>
+      <div>
+        <a href="/" class="label-white niv-name">Petrus J. Maas</a>
+        <a
+          href="https://github.com/petrusjohannesmaas"
+          class="label-gray github-link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img src="/assets/github.svg" loading="eager" alt="" class="github-icon" />
+          GitHub
+        </a>
       </div>
-    </a>
+    </div>
 
     <nav role="navigation" class="w-nav-menu">
       {navigation.map((item) => (
