@@ -4,12 +4,14 @@ export interface Item {
   title: string;
   desc?: string;
   tech?: string[];
+  screenshots?: string[];
   children?: Item[];
 }
 
 export interface SectionAction {
   label: string;
   icon: string;
+  href?: string;
 }
 
 export interface Section {
@@ -32,18 +34,39 @@ export const sections: Section[] = [
     items: [
       {
         title: 'Integrigate',
-        desc: "Company website, client and admin portal. Clients book assessments with prepaid tokens, and administrators issue invoices and allocate tokens once an invoice is paid. This further integrates with external provider's API with custom booking interface for managing scheduled assessments",
+        desc: "A company website with a client portal and an admin portal. Administrators issue invoices and allocate assessment tokens once the client pays. Clients then use these prepaid tokens to book assessments. A custom booking interface connects to an external provider's API, so staff can manage scheduled assessments in one place.",
         tech: ['Astro', 'React', 'Cloudflare Workers', 'D1', 'Playwright'],
+        screenshots: [
+          '/assets/screenshots/integrigate/01-home-hero.png',
+          '/assets/screenshots/integrigate/15-portal-sign-in.png',
+          '/assets/screenshots/integrigate/23-admin-client-invoices.png',
+          '/assets/screenshots/integrigate/10-portal-home.png',
+        ],
       },
       {
         title: 'LTM Solutions',
-        desc: 'Learner management system with certificate generation, delivery and authorization policies. Staff declare a batch from an on-screen attendance register, generate draft certificates, and a supervisor approves them before they are delivered to the client in specified format. The project also required a migration from legacy hardware to cloud infrastructure while maintaining compliance for the data residency requirements of sensitive data.',
+        desc: 'A learner management system that generates certificates and controls who can approve and deliver them. Staff record a batch of learners on an on-screen attendance register and generate draft certificates. A supervisor approves the drafts, and the system then delivers them to the client in the required format. The project also moved the system from legacy hardware to cloud infrastructure. Sensitive data stays within the required data residency rules.',
         tech: ['Django'],
+        screenshots: [
+          '/assets/screenshots/ltm-solutions/01-sign-in.png',
+          '/assets/screenshots/ltm-solutions/07-certificate-wizard.png',
+          '/assets/screenshots/ltm-solutions/11-learner-detail.png',
+        ],
       },
       {
         title: 'Yieldworx',
-        desc: 'A marketing site for a digital asset yield platform. It explains ETH staking, token vaults and stablecoin products to financial service providers, advisors and family offices and uses animations to clearly explain the process of interacting with blockchain infrastructure. I am also co founder of this company where I implement and provision the systems behind the projects.',
+        desc: 'A marketing site for a digital asset yield platform. It explains Ethereum (ETH) staking, token vaults and stablecoin products to financial service providers, advisors and family offices. Animations show, step by step, how users interact with blockchain infrastructure. I am a co-founder of the company, and I build and provision the systems behind its projects.',
         tech: ['Astro', 'GSAP', 'anime.js', 'Cloudflare Pages'],
+        screenshots: ['/assets/screenshots/yieldworx/01-hero-desktop.png'],
+      },
+      {
+        title: 'Mallen Agency',
+        desc: 'A marketing site for a product marketing agency. The agency sells go-to-market planning, lead generation, automation and AI workflows. The site includes a password-protected CRM that tracks prospects, the services each prospect uses and monthly recurring revenue.',
+        tech: ['Astro', 'TypeScript', 'Cloudflare Workers', 'D1'],
+        screenshots: [
+          '/assets/screenshots/mallen-agency/01-home-hero.png',
+          '/assets/screenshots/mallen-agency/03-home-highlight.png',
+        ],
       },
     ],
   },
@@ -55,8 +78,12 @@ export const sections: Section[] = [
     items: [
       {
         title: 'Knipmes',
-        desc: 'System tools commonly used by IT professionals when working on a Linux system as their daily driver. Ping and traceroute, processes, network info, services, toolchains, and timers and cron. Future development planned to integrate system resources monitoring and container management.',
+        desc: 'A desktop toolkit for IT professionals who use Linux as their main operating system. It brings common system tools into one app: ping and traceroute, processes, network information, services, toolchains, and timers and cron jobs. Planned updates add system resource monitoring and container management.',
         tech: ['Tauri 2', 'Svelte 5', 'Rust'],
+        screenshots: [
+          '/assets/screenshots/knipmes/01-ping-light.png',
+          '/assets/screenshots/knipmes/23-appearance-rose-pine-dark.png',
+        ],
       },
       {
         title: 'Freelance suite',
@@ -64,26 +91,34 @@ export const sections: Section[] = [
         children: [
           {
             title: 'Allies',
-            desc: 'Private contact keeper to help freelancers keep track of their interactions and obligations. It holds what you know about each person, what you did together, missions you have planned with them as well as reminders and a journal. Nothing leaves the computer.',
+            desc: 'A private contact manager that helps freelancers keep track of the people they work with. For each person, it records what you know about them, the work you did together and the missions you plan with them. It also has reminders and a journal. All data stays on your computer.',
+            screenshots: ['/assets/screenshots/allies/01-home-contacts.png'],
           },
           {
             title: 'Shorui',
-            desc: 'Rich markdown editor with raw code mode view, built to work alongside my agent harness. It also has shortcuts, themes and modern clipboard management so that you do not lose unsaved work across restarts.',
+            desc: 'A rich Markdown editor with a raw code view, built to work alongside my AI coding agent. It has keyboard shortcuts, themes and clipboard management. It also keeps your unsaved work, so you do not lose anything when the app restarts.',
+            screenshots: [
+              '/assets/screenshots/shorui/01-mission-briefing-rich-light.png',
+              '/assets/screenshots/shorui/02-jedi-archives-notes-code-light.png',
+            ],
           },
           {
             title: 'Taskflow',
-            desc: 'Originally built as a Linux native Toggl clone with only the functionality I need, the application now has Todoist API key integration for tasks, daily routines, a weekly tracker and reports with direct file system integration. You can export your data in multiple formats for flexibility when using AI for delivering reports.',
+            desc: 'A Linux-native time tracker. I first built it as a Toggl clone with only the features I needed. It now connects to Todoist with your API key to manage tasks, and adds daily routines, a weekly tracker and reports saved directly to your file system. You can export your data in several formats, which makes it easy to use with AI tools when you prepare reports.',
+            screenshots: [
+              '/assets/screenshots/taskflow/03-tracker-week-light.png',
+              '/assets/screenshots/taskflow/05-reports-light.png',
+            ],
           },
           {
             title: 'Zaimu',
-            desc: 'Personal money diary inspired by the Kakeibo method. Entries go into Need, Want, Saving or Surprise envelopes, and savings fund a wishlist. This provides a sense of reward and personalization not found in other products and helps you prioritize and visualize your spending naturally.',
+            desc: 'A personal money diary based on Kakeibo, a Japanese budgeting method. You sort each entry into one of four envelopes: Need, Want, Saving or Surprise. Your savings fund a wishlist, so each amount you save brings you closer to something you want. This helps you set priorities and see where your money goes.',
+            screenshots: [
+              '/assets/screenshots/zaimu/01-home-light.png',
+              '/assets/screenshots/zaimu/09-wishlist.png',
+            ],
           },
         ],
-      },
-      {
-        title: 'Toesig',
-        desc: 'Uptime monitoring for cloud services and servers. A Worker checks up to 20 web addresses, pushes a phone alert when one goes down, and a desktop app shows uptime and response times. Extendible with a runner binary to integrate with CI and logging without the overhead of Prometheus + Grafana.',
-        tech: ['Tauri', 'Svelte', 'Cloudflare Workers', 'D1'],
       },
     ],
   },
@@ -95,14 +130,34 @@ export const sections: Section[] = [
     items: [
       {
         title: 'Asphalt',
-        desc: 'A guided app for preparing a motor accident insurance claim. It captures the incident, the people and vehicles involved, evidence and a final review, then produces a PDF claim pack the driver submits through their insurer.',
+        desc: 'A guided app that helps drivers prepare a motor accident insurance claim. The driver records the incident, the people and vehicles involved and the evidence, and then reviews everything. The app produces a PDF claim pack, which the driver submits to their insurer.',
         tech: ['Flutter', 'Go', 'Kubernetes'],
+        screenshots: [
+          '/assets/screenshots/asphalt/10-step3-evidence.png',
+          '/assets/screenshots/asphalt/19-ready-to-submit.png',
+          '/assets/screenshots/asphalt/22-pdf-preview.png',
+          '/assets/screenshots/asphalt/01-home-claims.png',
+        ],
       },
-      { title: 'Fit Check' },
+      {
+        title: 'Toesig',
+        desc: 'An uptime monitor for cloud services and servers. A Cloudflare Worker checks up to 20 web addresses and sends an alert to your phone when one goes down. A desktop app shows uptime and response times. An optional runner binary connects Toesig to continuous integration (CI) and logging, without the overhead of Prometheus and Grafana.',
+        tech: ['Tauri', 'Svelte', 'Cloudflare Workers', 'D1'],
+        screenshots: [
+          '/assets/screenshots/toesig/06-search-dark.png',
+          '/assets/screenshots/toesig/05-add-monitor-form-dark.png',
+        ],
+      },
       {
         title: 'Tickly',
-        desc: 'An extendible API-first helpdesk ticketing system. Requesters submit tickets from a mobile app, and the backend validates, routes and tracks each ticket through its lifecycle. The project includes a starter web UI for managing tickets. Future development planned for AI triage and developer specific deployments.',
+        desc: 'An extensible, API-first helpdesk ticketing system. Requesters submit tickets from a mobile app. The backend validates each ticket, routes it and tracks it through its lifecycle. A starter web interface lets staff manage tickets. Planned updates add AI triage and deployment options for developers.',
         tech: ['Flutter', 'Go', 'Kubernetes'],
+        screenshots: [
+          '/assets/screenshots/tickly/01-my-tickets-open.png',
+          '/assets/screenshots/tickly/08-new-ticket-step2-category.png',
+          '/assets/screenshots/tickly/web-01-ticket-list.png',
+          '/assets/screenshots/tickly/web-04-ticket-in-progress.png',
+        ],
       },
     ],
   },
@@ -114,14 +169,31 @@ export const sections: Section[] = [
     items: [
       {
         title: 'Caching proxy',
-        desc: 'A caching server that forwards requests to an origin server and stores the responses in a file.',
+        desc: 'A caching proxy server. It forwards requests to an origin server and saves the responses to a file, so it can answer repeat requests from the cache.',
         tech: ['Go'],
+        screenshots: [
+          '/assets/screenshots/caching-proxy/05-cache-on-disk.png',
+          '/assets/screenshots/caching-proxy/03-cache-hit.png',
+        ],
       },
-      { title: 'Esque' },
+      {
+        title: 'Esque',
+        desc: 'A tool that backs up SQLite databases to S3 with AES-256 encryption. It copies live databases safely and manages several app projects from one binary. Each restore includes an integrity check.',
+        screenshots: [
+          '/assets/screenshots/esque/13-keys-help.png',
+          '/assets/screenshots/esque/04-backup-uploaded.png',
+          '/assets/screenshots/esque/09-s3-setup.png',
+        ],
+      },
       {
         title: 'Server utilities',
         desc: 'Scripts for benchmarking, testing and hardening Linux servers.',
         tech: ['Bash', 'Linux'],
+        screenshots: [
+          '/assets/screenshots/server-utilities/01-command-list.png',
+          '/assets/screenshots/server-utilities/02-server-stats.png',
+          '/assets/screenshots/server-utilities/03-disk-and-resources.png',
+        ],
       },
     ],
   },

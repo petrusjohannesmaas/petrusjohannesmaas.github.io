@@ -2,11 +2,12 @@
 interface Props {
   label: string;
   icon: string;
+  href?: string;
 }
-const { label, icon } = Astro.props;
+const { label, icon, href } = Astro.props;
 ---
 
-<button type="button" class="button project-action">
+<a class="project-action" href={href}>
   <img src={`/assets/${icon}`} loading="lazy" alt="" class="button-icon" />
   {label}
-</button>
+</a>

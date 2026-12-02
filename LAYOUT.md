@@ -12,6 +12,7 @@
 1. Integrigate
 2. LTM Solutions
 3. Yieldworx
+4. Mallen Agency
 
 ## Desktop applications
 
@@ -22,12 +23,11 @@
    2. Shorui
    3. Taskflow
    4. Zaimu
-3. Toesig
 
 ## Mobile
 
 1. Asphalt
-2. Fit Check
+2. Toesig
 3. Tickly
 
 ## Tools

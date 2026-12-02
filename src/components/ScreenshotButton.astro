@@ -1,0 +1,20 @@
+---
+interface Props {
+  screenshots: string[];
+  title: string;
+}
+const { screenshots, title } = Astro.props;
+const label = screenshots.length === 1 ? 'View screenshot' : `View screenshots (${screenshots.length})`;
+---
+
+<button
+  type="button"
+  class="project-action"
+  data-screenshots={JSON.stringify(screenshots)}
+  data-screenshot-title={title}
+  aria-haspopup="dialog"
+  aria-controls="screenshot-dialog"
+>
+  <img src="/assets/image.svg" loading="lazy" alt="" class="button-icon" />
+  {label}
+</button>

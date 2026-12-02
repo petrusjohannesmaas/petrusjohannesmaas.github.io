@@ -1,0 +1,206 @@
+{
+  "_meta": {
+    "scope": "Site-wide copy, home page and the project section pages. Documentation articles and documentation page copy are excluded.",
+    "sources": [
+      "src/pages/index.astro",
+      "src/components/SectionPage.astro",
+      "src/components/Sidebar.astro",
+      "src/components/ScreenshotButton.astro",
+      "src/data/layout.ts"
+    ],
+    "notes": [
+      "A section title is also its navigation label and page heading.",
+      "All project links, icons and screenshot paths stay in src/data/layout.ts and are not copy."
+    ]
+  },
+  "site": {
+    "name": "Petrus J. Maas",
+    "pageTitleTemplate": "{page} | Petrus J. Maas"
+  },
+  "navigation": {
+    "home": "Home",
+    "web": "Web",
+    "desktop-applications": "Desktop applications",
+    "mobile": "Mobile",
+    "tools": "Tools",
+    "documentation": "Documentation"
+  },
+  "sidebar": {
+    "name": "Petrus J. Maas",
+    "githubLabel": "GitHub",
+    "avatarAlt": "Profile picture of Petrus J. Maas",
+    "homeLinkAriaLabel": "Home",
+    "menuButtonAriaLabel": "Open menu"
+  },
+  "home": {
+    "heading": "Hi, I'm Petrus.\nI build useful software.",
+    "lead": "Full-stack developer and IT specialist. I focus on AI-integrated development, workflow automation and steady improvement of the software development life cycle (SDLC), so software is built and delivered more efficiently.",
+    "actions": {
+      "linkedin": "LinkedIn",
+      "contact": "Contact"
+    }
+  },
+  "shared": {
+    "backLabel": "Back",
+    "technologiesLabel": "Technologies & tools",
+    "viewScreenshotLabel": "View screenshot",
+    "viewScreenshotsLabel": "View screenshots ({count})",
+    "screenshotDialog": {
+      "closeAriaLabel": "Close screenshot preview",
+      "previousAriaLabel": "Previous screenshot",
+      "nextAriaLabel": "Next screenshot",
+      "imageAltTemplate": "Screenshot of {title}",
+      "imageAltCountTemplate": "Screenshot {index} of {total}: {title}",
+      "fallback": "No screenshot available yet."
+    }
+  },
+  "sections": {
+    "web": {
+      "title": "Web",
+      "actionLabel": "Go to site",
+      "items": [
+        {
+          "title": "Integrigate",
+          "description": "A company website with a client portal and an admin portal. Administrators issue invoices and allocate assessment tokens once the client pays. Clients then use these prepaid tokens to book assessments. A custom booking interface connects to an external provider's API, so staff can manage scheduled assessments in one place.",
+          "technologies": [
+            "Astro",
+            "React",
+            "Cloudflare Workers",
+            "D1",
+            "Playwright"
+          ]
+        },
+        {
+          "title": "LTM Solutions",
+          "description": "A learner management system that generates certificates and controls who can approve and deliver them. Staff record a batch of learners on an on-screen attendance register and generate draft certificates. A supervisor approves the drafts, and the system then delivers them to the client in the required format. The project also moved the system from legacy hardware to cloud infrastructure. Sensitive data stays within the required data residency rules.",
+          "technologies": [
+            "Django"
+          ]
+        },
+        {
+          "title": "Yieldworx",
+          "description": "A marketing site for a digital asset yield platform. It explains Ethereum (ETH) staking, token vaults and stablecoin products to financial service providers, advisors and family offices. Animations show, step by step, how users interact with blockchain infrastructure. I am a co-founder of the company, and I build and provision the systems behind its projects.",
+          "technologies": [
+            "Astro",
+            "GSAP",
+            "anime.js",
+            "Cloudflare Pages"
+          ]
+        },
+        {
+          "title": "Mallen Agency",
+          "description": "A marketing site for a product marketing agency. The agency sells go-to-market planning, lead generation, automation and AI workflows. The site includes a password-protected CRM that tracks prospects, the services each prospect uses and monthly recurring revenue.",
+          "technologies": [
+            "Astro",
+            "TypeScript",
+            "Cloudflare Workers",
+            "D1"
+          ]
+        }
+      ]
+    },
+    "desktop-applications": {
+      "title": "Desktop applications",
+      "actionLabel": "Download for Linux (.deb)",
+      "items": [
+        {
+          "title": "Knipmes",
+          "description": "A desktop toolkit for IT professionals who use Linux as their main operating system. It brings common system tools into one app: ping and traceroute, processes, network information, services, toolchains, and timers and cron jobs. Planned updates add system resource monitoring and container management.",
+          "technologies": [
+            "Tauri 2",
+            "Svelte 5",
+            "Rust"
+          ]
+        },
+        {
+          "title": "Freelance suite",
+          "technologies": [
+            "Tauri 2",
+            "Svelte 5",
+            "Tailwind",
+            "SQLite",
+            "CodeMirror",
+            "TypeScript"
+          ],
+          "children": [
+            {
+              "title": "Allies",
+              "description": "A private contact manager that helps freelancers keep track of the people they work with. For each person, it records what you know about them, the work you did together and the missions you plan with them. It also has reminders and a journal. All data stays on your computer."
+            },
+            {
+              "title": "Shorui",
+              "description": "A rich Markdown editor with a raw code view, built to work alongside my AI coding agent. It has keyboard shortcuts, themes and clipboard management. It also keeps your unsaved work, so you do not lose anything when the app restarts."
+            },
+            {
+              "title": "Taskflow",
+              "description": "A Linux-native time tracker. I first built it as a Toggl clone with only the features I needed. It now connects to Todoist with your API key to manage tasks, and adds daily routines, a weekly tracker and reports saved directly to your file system. You can export your data in several formats, which makes it easy to use with AI tools when you prepare reports."
+            },
+            {
+              "title": "Zaimu",
+              "description": "A personal money diary based on Kakeibo, a Japanese budgeting method. You sort each entry into one of four envelopes: Need, Want, Saving or Surprise. Your savings fund a wishlist, so each amount you save brings you closer to something you want. This helps you set priorities and see where your money goes."
+            }
+          ]
+        }
+      ]
+    },
+    "mobile": {
+      "title": "Mobile",
+      "actionLabel": "View README",
+      "items": [
+        {
+          "title": "Asphalt",
+          "description": "A guided app that helps drivers prepare a motor accident insurance claim. The driver records the incident, the people and vehicles involved and the evidence, and then reviews everything. The app produces a PDF claim pack, which the driver submits to their insurer.",
+          "technologies": [
+            "Flutter",
+            "Go",
+            "Kubernetes"
+          ]
+        },
+        {
+          "title": "Toesig",
+          "description": "An uptime monitor for cloud services and servers. A Cloudflare Worker checks up to 20 web addresses and sends an alert to your phone when one goes down. A desktop app shows uptime and response times. An optional runner binary connects Toesig to continuous integration (CI) and logging, without the overhead of Prometheus and Grafana.",
+          "technologies": [
+            "Tauri",
+            "Svelte",
+            "Cloudflare Workers",
+            "D1"
+          ]
+        },
+        {
+          "title": "Tickly",
+          "description": "An extensible, API-first helpdesk ticketing system. Requesters submit tickets from a mobile app. The backend validates each ticket, routes it and tracks it through its lifecycle. A starter web interface lets staff manage tickets. Planned updates add AI triage and deployment options for developers.",
+          "technologies": [
+            "Flutter",
+            "Go",
+            "Kubernetes"
+          ]
+        }
+      ]
+    },
+    "tools": {
+      "title": "Tools",
+      "actionLabel": "View README",
+      "items": [
+        {
+          "title": "Caching proxy",
+          "description": "A caching proxy server. It forwards requests to an origin server and saves the responses to a file, so it can answer repeat requests from the cache.",
+          "technologies": [
+            "Go"
+          ]
+        },
+        {
+          "title": "Esque",
+          "description": "A tool that backs up SQLite databases to S3 with AES-256 encryption. It copies live databases safely and manages several app projects from one binary. Each restore includes an integrity check."
+        },
+        {
+          "title": "Server utilities",
+          "description": "Scripts for benchmarking, testing and hardening Linux servers.",
+          "technologies": [
+            "Bash",
+            "Linux"
+          ]
+        }
+      ]
+    }
+  }
+}

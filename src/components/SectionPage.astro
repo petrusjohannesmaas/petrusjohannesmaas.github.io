@@ -2,6 +2,7 @@
 import Header from './Header.astro';
 import Sidebar from './Sidebar.astro';
 import ActionButton from './ActionButton.astro';
+import ScreenshotButton from './ScreenshotButton.astro';
 import type { Section } from '../data/layout';
 import '../styles/styles.css';
 
@@ -44,15 +45,27 @@ const action = section.action;
                           <div class="single-item sub-item">
                             <h4 class="item-title">{child.title}</h4>
                             {child.desc && <p class="item-desc">{child.desc}</p>}
-                            {action && (
-                              <div class="item-action">
-                                <ActionButton label={action.label} icon={action.icon} />
+                            {(action || child.screenshots?.length) && (
+                              <div class="item-actions">
+                                {action && (
+                                  <ActionButton
+                                    label={action.label}
+                                    icon={action.icon}
+                                    href={action.href}
+                                  />
+                                )}
+                                {child.screenshots?.length ? (
+                                  <ScreenshotButton
+                                    screenshots={child.screenshots}
+                                    title={child.title}
+                                  />
+                                ) : null}
                               </div>
                             )}
                             {child.tech && (
                               <div class="item-tech">
                                 <div class="chips-container">
-                                  {child.tech.map((t) => <div class="single-chip">{t}</div>)}
+                                  {child.tech.map((t) => <div class="single-chip small-chip">{t}</div>)}
                                 </div>
                               </div>
                             )}
@@ -61,9 +74,18 @@ const action = section.action;
                       </div>
                     )}
 
-                    {!item.children && action && (
-                      <div class="item-action">
-                        <ActionButton label={action.label} icon={action.icon} />
+                    {!item.children && (action || item.screenshots?.length) && (
+                      <div class="item-actions">
+                        {action && (
+                          <ActionButton
+                            label={action.label}
+                            icon={action.icon}
+                            href={action.href}
+                          />
+                        )}
+                        {item.screenshots?.length ? (
+                          <ScreenshotButton screenshots={item.screenshots} title={item.title} />
+                        ) : null}
                       </div>
                     )}
 
@@ -71,7 +93,7 @@ const action = section.action;
                       <div class="item-tech">
                         <div class="mini-label-white">Technologies &amp; tools</div>
                         <div class="chips-container">
-                          {item.tech.map((t) => <div class="single-chip">{t}</div>)}
+                          {item.tech.map((t) => <div class="single-chip small-chip">{t}</div>)}
                         </div>
                       </div>
                     )}
@@ -83,5 +105,86 @@ const action = section.action;
         </div>
       </nav>
     </div>
+
+    <dialog
+      class="screenshot-dialog"
+      id="screenshot-dialog"
+      data-screenshot-dialog
+      aria-labelledby="screenshot-dialog-title"
+    >
+      <p class="sr-only" id="screenshot-dialog-title" data-screenshot-title></p>
+      <div class="screenshot-modal-controls">
+        <span class="screenshot-modal-count" data-screenshot-count aria-live="polite" hidden></span>
+        <button
+          type="button"
+          class="screenshot-modal-nav"
+          data-screenshot-prev
+          aria-label="Previous screenshot"
+          hidden
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="screenshot-modal-nav"
+          data-screenshot-next
+          aria-label="Next screenshot"
+          hidden
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="screenshot-modal-close"
+          data-screenshot-close
+          aria-label="Close screenshot preview"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="screenshot-modal-body" data-screenshot-backdrop>
+        <img class="screenshot-modal-image" data-screenshot-image alt="" />
+        <p class="screenshot-modal-fallback" data-screenshot-fallback hidden>
+          No screenshot available yet.
+        </p>
+      </div>
+    </dialog>
+
+    <script>
+      import { setupScreenshotPreview } from '../scripts/screenshot.js';
+
+      document.addEventListener('astro:page-load', setupScreenshotPreview);
+    </script>
   </body>
 </html>
