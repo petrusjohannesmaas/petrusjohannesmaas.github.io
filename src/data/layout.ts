@@ -153,7 +153,7 @@ export const sections: Section[] = [
       {
         title: 'Toesig',
         href: 'https://github.com/Drage-Maas-Holdings/toesig#readme',
-        desc: 'An uptime monitor for cloud services and servers. A Cloudflare Worker checks up to 20 web addresses and sends an alert to your phone when one goes down. A desktop app shows uptime and response times. An optional runner binary connects Toesig to continuous integration (CI) and logging, without the overhead of Prometheus and Grafana.',
+        desc: 'An uptime monitor for cloud services and servers. A Cloudflare Worker checks up to 20 web addresses and sends an alert to your phone when one goes down. A desktop app shows uptime and response times. Toesighouer, a companion server, deploys each new GitHub release to a production machine when continuous integration (CI) calls its webhook.',
         tech: ['Tauri', 'Svelte', 'Cloudflare Workers', 'D1'],
         screenshots: [
           '/assets/screenshots/toesig/06-search-dark.webp',
@@ -163,7 +163,7 @@ export const sections: Section[] = [
       {
         title: 'Tickly',
         href: 'https://github.com/Drage-Maas-Holdings/tickly#readme',
-        desc: 'An extensible, API-first helpdesk ticketing system. Requesters submit tickets from a mobile app. The backend validates each ticket, routes it and tracks it through its lifecycle. A starter web interface lets staff manage tickets. Planned updates add AI triage and deployment options for developers.',
+        desc: 'An extensible, API-first helpdesk ticketing system. Requesters submit tickets from a mobile app. The backend validates each ticket, routes it and tracks it through its lifecycle. Staff move tickets through a secured API. A staff web interface is in development, and planned updates add AI triage and deployment options for developers.',
         tech: ['Flutter', 'Go', 'Kubernetes'],
         screenshots: [
           '/assets/screenshots/tickly/01-my-tickets-open.webp',

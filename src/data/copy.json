@@ -158,7 +158,7 @@
         },
         {
           "title": "Toesig",
-          "description": "An uptime monitor for cloud services and servers. A Cloudflare Worker checks up to 20 web addresses and sends an alert to your phone when one goes down. A desktop app shows uptime and response times. An optional runner binary connects Toesig to continuous integration (CI) and logging, without the overhead of Prometheus and Grafana.",
+          "description": "An uptime monitor for cloud services and servers. A Cloudflare Worker checks up to 20 web addresses and sends an alert to your phone when one goes down. A desktop app shows uptime and response times. Toesighouer, a companion server, deploys each new GitHub release to a production machine when continuous integration (CI) calls its webhook.",
           "technologies": [
             "Tauri",
             "Svelte",
@@ -168,7 +168,7 @@
         },
         {
           "title": "Tickly",
-          "description": "An extensible, API-first helpdesk ticketing system. Requesters submit tickets from a mobile app. The backend validates each ticket, routes it and tracks it through its lifecycle. A starter web interface lets staff manage tickets. Planned updates add AI triage and deployment options for developers.",
+          "description": "An extensible, API-first helpdesk ticketing system. Requesters submit tickets from a mobile app. The backend validates each ticket, routes it and tracks it through its lifecycle. Staff move tickets through a secured API. A staff web interface is in development, and planned updates add AI triage and deployment options for developers.",
           "technologies": [
             "Flutter",
             "Go",
