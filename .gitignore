@@ -20,3 +20,6 @@ pnpm-debug.log*
 # macOS-specific files
 .DS_Store
 .yarn/install-state.gz
+
+# raw screenshot captures; the site uses the WebP copies in public/assets/screenshots
+portfolio-screenshots/
