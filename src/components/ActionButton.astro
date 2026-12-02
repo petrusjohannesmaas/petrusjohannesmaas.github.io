@@ -2,12 +2,26 @@
 interface Props {
   label: string;
   icon: string;
-  href: string;
+  // A link opens in a new tab. Without one, `note` explains why there is nowhere to go,
+  // as a tooltip on a button that does nothing.
+  href?: string;
+  note?: string;
 }
-const { label, icon, href } = Astro.props;
+const { label, icon, href, note } = Astro.props;
+const tooltipId = note ? `note-${Math.random().toString(36).slice(2, 10)}` : undefined;
 ---
 
-<a class="project-action" href={href} target="_blank" rel="noopener">
-  <img src={`/assets/${icon}`} loading="lazy" alt="" class="button-icon" />
-  {label}
-</a>
+{href ? (
+  <a class="project-action" href={href} target="_blank" rel="noopener">
+    <img src={`/assets/${icon}`} loading="lazy" alt="" class="button-icon" />
+    {label}
+  </a>
+) : (
+  <span class="project-action-wrap">
+    <button type="button" class="project-action project-action-muted" aria-describedby={tooltipId}>
+      <img src={`/assets/${icon}`} loading="lazy" alt="" class="button-icon" />
+      {label}
+    </button>
+    <span class="project-tooltip" role="tooltip" id={tooltipId}>{note}</span>
+  </span>
+)}

@@ -106,3 +106,81 @@
   .doc-controls { width: 100%; }
   .doc-controls .doc-btn { flex: 1; }
 }
+
+/* "Documents below" hint, fixed to the bottom right while the cards are off screen. */
+.doc-scroll-hint {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  color: #fff;
+  background-color: #1c1c1c;
+  border: 1px solid #a8a8a8;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-family: IBM Plex Sans, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  box-shadow: 0 4px 12px rgba(8, 8, 8, 0.6);
+  animation: doc-hint-pulse 2s ease-in-out infinite;
+  /* Hidden until the script adds .is-visible. visibility switches after the fade, so a
+     faded-out hint can't be clicked or tabbed to. */
+  opacity: 0;
+  visibility: hidden;
+  /* Parked below the bottom edge: its own height plus the 24px gap and some spare. */
+  transform: translateY(calc(100% + 40px));
+  transition: transform 350ms cubic-bezier(0.4, 0, 1, 1), opacity 350ms ease-in, visibility 0s linear 350ms;
+}
+.doc-scroll-hint.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: transform 400ms cubic-bezier(0, 0, 0.2, 1), opacity 250ms ease-out, visibility 0s;
+}
+.doc-scroll-hint:hover { background-color: #2b2b2b; }
+.doc-scroll-hint svg { animation: doc-hint-bob 1.2s ease-in-out infinite; }
+.doc-scroll-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #fff;
+  animation: doc-hint-blink 1s ease-in-out infinite;
+}
+@keyframes doc-hint-pulse {
+  0%, 100% { box-shadow: 0 4px 12px rgba(8, 8, 8, 0.6), 0 0 0 0 rgba(255, 255, 255, 0.35); }
+  50% { box-shadow: 0 4px 12px rgba(8, 8, 8, 0.6), 0 0 0 8px rgba(255, 255, 255, 0); }
+}
+@keyframes doc-hint-blink { 50% { opacity: 0.25; } }
+@keyframes doc-hint-bob { 50% { transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) {
+  .doc-scroll-hint, .doc-scroll-hint svg, .doc-scroll-dot { animation: none; }
+  .doc-scroll-hint, .doc-scroll-hint.is-visible { transform: none; }
+}
+@media screen and (max-width: 479px) {
+  .doc-scroll-hint { right: 16px; bottom: 16px; }
+}
+
+/* Each document's Markdown opens with its title as an h1. The page header already shows
+   the title, so the copy in the body is hidden. */
+.markdown-content > h1:first-child { display: none; }
+
+/* Code block scrollbar: a thin rounded thumb in the site's border greys on a clear track,
+   inset from the block's rounded corners. Chromium and Safari use the ::-webkit-scrollbar
+   rules. Firefox has only the standard properties, so they are set for Firefox alone:
+   Chromium ignores the ::-webkit rules once scrollbar-color is set. */
+.markdown-content pre::-webkit-scrollbar { height: 10px; }
+.markdown-content pre::-webkit-scrollbar-track { background: transparent; margin: 0 12px; }
+.markdown-content pre::-webkit-scrollbar-thumb {
+  background-color: #363636;
+  border-radius: 999px;
+  border: 3px solid #1c1c1c;
+}
+.markdown-content pre::-webkit-scrollbar-thumb:hover { background-color: #a8a8a8; }
+@supports (-moz-appearance: none) {
+  .markdown-content pre { scrollbar-width: thin; scrollbar-color: #363636 transparent; }
+}

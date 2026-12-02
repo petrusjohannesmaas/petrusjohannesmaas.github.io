@@ -6,6 +6,10 @@ export interface Item {
   // Where the section's action button goes: the live site, the latest release or the README.
   // An item without one shows no action button.
   href?: string;
+  // A second "View README" button, left of the action, for items whose action is not the README.
+  readme?: string;
+  // Shown as a tooltip on the action button when the item has no href.
+  note?: string;
   tech?: string[];
   screenshots?: string[];
   children?: Item[];
@@ -31,7 +35,7 @@ export const sections: Section[] = [
   {
     slug: 'web',
     title: 'Web',
-    icon: 'browser.svg',
+    icon: 'globe.svg',
     action: { label: 'Go to site', icon: 'external-link.svg' },
     items: [
       {
@@ -48,12 +52,13 @@ export const sections: Section[] = [
       },
       {
         title: 'LTM Solutions',
+        note: 'Internal tool on a private deployment',
         desc: 'A learner management system that generates certificates and controls who can approve and deliver them. Staff record a batch of learners on an on-screen attendance register and generate draft certificates. A supervisor approves the drafts, and the system then delivers them to the client in the required format. The project also moved the system from legacy hardware to cloud infrastructure. Sensitive data stays within the required data residency rules.',
         tech: ['Django'],
         screenshots: [
           '/assets/screenshots/ltm-solutions/01-sign-in.webp',
-          '/assets/screenshots/ltm-solutions/07-certificate-wizard.webp',
-          '/assets/screenshots/ltm-solutions/11-learner-detail.webp',
+          '/assets/screenshots/ltm-solutions/13-clients.webp',
+          '/assets/screenshots/ltm-solutions/14-batch-signed-register.webp',
         ],
       },
       {
@@ -83,12 +88,15 @@ export const sections: Section[] = [
     items: [
       {
         title: 'Knipmes',
+        readme: 'https://github.com/petrusjohannesmaas/knipmes#readme',
         href: 'https://github.com/petrusjohannesmaas/knipmes/releases/latest',
         desc: 'A desktop toolkit for IT professionals who use Linux as their main operating system. It brings common system tools into one app: ping and traceroute, processes, network information, services, toolchains, and timers and cron jobs. Planned updates add system resource monitoring and container management.',
         tech: ['Tauri 2', 'Svelte 5', 'Rust'],
         screenshots: [
           '/assets/screenshots/knipmes/01-ping-light.webp',
-          '/assets/screenshots/knipmes/23-appearance-rose-pine-dark.webp',
+          '/assets/screenshots/knipmes/02-network-info-light.webp',
+          '/assets/screenshots/knipmes/03-process-inspect-dark.webp',
+          '/assets/screenshots/knipmes/04-appearance-rose-pine-dark.webp',
         ],
       },
       {
@@ -97,12 +105,14 @@ export const sections: Section[] = [
         children: [
           {
             title: 'Allies',
+            readme: 'https://github.com/petrusjohannesmaas/allies#readme',
             href: 'https://github.com/petrusjohannesmaas/allies/releases/latest',
             desc: 'A private contact manager that helps freelancers keep track of the people they work with. For each person, it records what you know about them, the work you did together and the missions you plan with them. It also has reminders and a journal. All data stays on your computer.',
             screenshots: ['/assets/screenshots/allies/01-home-contacts.webp'],
           },
           {
             title: 'Shorui',
+            readme: 'https://github.com/petrusjohannesmaas/shorui#readme',
             href: 'https://github.com/petrusjohannesmaas/shorui/releases/latest',
             desc: 'A rich Markdown editor with a raw code view, built to work alongside my AI coding agent. It has keyboard shortcuts, themes and clipboard management. It also keeps your unsaved work, so you do not lose anything when the app restarts.',
             screenshots: [
@@ -112,6 +122,7 @@ export const sections: Section[] = [
           },
           {
             title: 'Taskflow',
+            readme: 'https://github.com/petrusjohannesmaas/taskflow#readme',
             href: 'https://github.com/petrusjohannesmaas/taskflow/releases/latest',
             desc: 'A Linux-native time tracker. I first built it as a Toggl clone with only the features I needed. It now connects to Todoist with your API key to manage tasks, and adds daily routines, a weekly tracker and reports saved directly to your file system. You can export your data in several formats, which makes it easy to use with AI tools when you prepare reports.',
             screenshots: [
@@ -121,6 +132,7 @@ export const sections: Section[] = [
           },
           {
             title: 'Zaimu',
+            readme: 'https://github.com/petrusjohannesmaas/zaimu#readme',
             href: 'https://github.com/petrusjohannesmaas/zaimu/releases/latest',
             desc: 'A personal money diary based on Kakeibo, a Japanese budgeting method. You sort each entry into one of four envelopes: Need, Want, Saving or Surprise. Your savings fund a wishlist, so each amount you save brings you closer to something you want. This helps you set priorities and see where your money goes.',
             screenshots: [
@@ -216,7 +228,7 @@ export const sections: Section[] = [
   {
     slug: 'documentation',
     title: 'Documentation',
-    icon: 'favorite.svg',
+    icon: 'book-text.svg',
     // The page is built from src/content/documentation, not from items.
     items: [],
   },

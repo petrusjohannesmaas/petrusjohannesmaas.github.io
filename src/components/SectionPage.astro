@@ -45,13 +45,17 @@ const action = section.action;
                           <div class="single-item sub-item">
                             <h4 class="item-title">{child.title}</h4>
                             {child.desc && <p class="item-desc">{child.desc}</p>}
-                            {((action && child.href) || child.screenshots?.length) && (
+                            {((action && (child.href || child.note)) || child.readme || child.screenshots?.length) && (
                               <div class="item-actions">
-                                {action && child.href && (
+                                {child.readme && (
+                                  <ActionButton label="View README" icon="book-open.svg" href={child.readme} />
+                                )}
+                                {action && (child.href || child.note) && (
                                   <ActionButton
                                     label={action.label}
                                     icon={action.icon}
                                     href={child.href}
+                                    note={child.note}
                                   />
                                 )}
                                 {child.screenshots?.length ? (
@@ -76,11 +80,15 @@ const action = section.action;
 
                     {!item.children && ((action && item.href) || item.screenshots?.length) && (
                       <div class="item-actions">
-                        {action && item.href && (
+                        {item.readme && (
+                          <ActionButton label="View README" icon="book-open.svg" href={item.readme} />
+                        )}
+                        {action && (item.href || item.note) && (
                           <ActionButton
                             label={action.label}
                             icon={action.icon}
                             href={item.href}
+                            note={item.note}
                           />
                         )}
                         {item.screenshots?.length ? (

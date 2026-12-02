@@ -90,6 +90,12 @@ const VISIBLE_TAGS = 12;
       </nav>
     </div>
 
+    <button type="button" class="doc-scroll-hint" id="doc-scroll-hint">
+      <span class="doc-scroll-dot" aria-hidden="true"></span>
+      Documents below
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+    </button>
+
     <script>
       const grid = document.getElementById('doc-grid')!;
       const cards = [...grid.querySelectorAll<HTMLElement>('.doc-card')];
@@ -175,6 +181,13 @@ const VISIBLE_TAGS = 12;
         viewIcon.src = list ? '/assets/grid.svg' : '/assets/list.svg';
       });
       apply();
+      // Show the hint in the bottom right while the cards sit below the screen, so it is
+      // clear the page scrolls. It hides once the grid is 80px into view or scrolled past.
+      const hint = document.getElementById('doc-scroll-hint')!;
+      new IntersectionObserver(([entry]) => {
+        hint.classList.toggle('is-visible', !entry.isIntersecting && entry.boundingClientRect.top >= 0);
+      }, { rootMargin: '0px 0px -80px 0px' }).observe(grid);
+      hint.addEventListener('click', () => grid.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     </script>
   </body>
 </html>

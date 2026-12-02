@@ -7,7 +7,7 @@ tags: ['Monitoring', 'Logging', 'Python']
 author: "Petrus Johannes Maas"
 ---
 
-## Log File Monitor in Python
+# Log File Monitor in Python
 
 ### Overview
 This project creates a Python script that continuously monitors a log file (e.g., system logs, application logs) for specific keywords or patterns. When a match is found, it can trigger an alert, write to a separate file, or send a notification.

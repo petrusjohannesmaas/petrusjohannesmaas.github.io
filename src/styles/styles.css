@@ -538,6 +538,57 @@ p {
   outline-offset: 4px;
 }
 
+/* An action with nowhere to go, such as an internal tool's site. It keeps the text
+   colour on hover and explains itself in a tooltip on hover or keyboard focus. */
+.project-action-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.project-action-muted {
+  cursor: help;
+}
+
+.project-action-muted:hover {
+  color: #a8a8a8;
+  text-decoration: none;
+}
+
+.project-tooltip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 0;
+  z-index: 10;
+  white-space: nowrap;
+  color: #fff;
+  background-color: #2b2b2b;
+  border: 1px solid #363636;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 13px;
+  line-height: 18px;
+  box-shadow: 0 4px 12px rgba(8, 8, 8, 0.6);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: opacity 150ms ease, transform 150ms ease, visibility 0s linear 150ms;
+  pointer-events: none;
+}
+
+.project-action-wrap:hover .project-tooltip,
+.project-action-muted:focus-visible + .project-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 150ms ease, transform 150ms ease, visibility 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-tooltip {
+    transform: none;
+  }
+}
+
 .project-action .button-icon {
   width: 16px;
   height: 16px;
@@ -695,6 +746,22 @@ p {
 
 .screenshot-modal-image[hidden] {
   display: none;
+}
+
+/* screenshot.js adds .is-fading while it swaps screenshots and removes it once the new
+   one has loaded. */
+.screenshot-modal-image {
+  transition: opacity 150ms ease-out;
+}
+
+.screenshot-modal-image.is-fading {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screenshot-modal-image {
+    transition: none;
+  }
 }
 
 .screenshot-modal-fallback {

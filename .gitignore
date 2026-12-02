@@ -23,3 +23,7 @@ pnpm-debug.log*
 
 # raw screenshot captures; the site uses the WebP copies in public/assets/screenshots
 portfolio-screenshots/
+
+# local notes
+HANDOVER.md
+write-up.txt
