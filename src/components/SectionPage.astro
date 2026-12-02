@@ -45,13 +45,13 @@ const action = section.action;
                           <div class="single-item sub-item">
                             <h4 class="item-title">{child.title}</h4>
                             {child.desc && <p class="item-desc">{child.desc}</p>}
-                            {(action || child.screenshots?.length) && (
+                            {((action && child.href) || child.screenshots?.length) && (
                               <div class="item-actions">
-                                {action && (
+                                {action && child.href && (
                                   <ActionButton
                                     label={action.label}
                                     icon={action.icon}
-                                    href={action.href}
+                                    href={child.href}
                                   />
                                 )}
                                 {child.screenshots?.length ? (
@@ -74,13 +74,13 @@ const action = section.action;
                       </div>
                     )}
 
-                    {!item.children && (action || item.screenshots?.length) && (
+                    {!item.children && ((action && item.href) || item.screenshots?.length) && (
                       <div class="item-actions">
-                        {action && (
+                        {action && item.href && (
                           <ActionButton
                             label={action.label}
                             icon={action.icon}
-                            href={action.href}
+                            href={item.href}
                           />
                         )}
                         {item.screenshots?.length ? (
