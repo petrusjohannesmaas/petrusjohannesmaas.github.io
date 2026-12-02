@@ -2,6 +2,9 @@ import { defineConfig } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
+  // The repo is petrusjohannesmaas.github.io, so Pages serves the site at the
+  // domain root and no `base` is needed.
+  site: 'https://petrusjohannesmaas.github.io',
   server: {
     // The port ~/Code/ports.toml on runner gives this project (dev-port get
     // portfolio). `dev-https 8113 -- astro dev` serves it on the tailnet. The
