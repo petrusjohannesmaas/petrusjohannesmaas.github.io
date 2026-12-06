@@ -9,109 +9,173 @@ author: "Petrus Johannes Maas"
 
 # Blue-Green Deployments with Kubernetes
 
-## 📘 Overview
+## Overview
 
-**Blue-green deployment** is a release strategy that runs two versions of an application (blue and green) simultaneously. It helps minimize downtime and risk by gradually shifting traffic from the old version (blue) to the new one (green). If an issue arises, traffic can quickly revert back to the blue environment.
+Blue-green deployment runs two versions of an application side by side. Blue is the current version and green is the new one. Traffic goes to one at a time, so a release is a single switch, and a rollback is the same switch in reverse.
 
-This project uses **native Kubernetes resources**—**Deployments** and **Services**—to demonstrate a basic blue-green deployment strategy, without relying on GitHub Actions or CI/CD pipelines (yet).
+This guide uses two Kubernetes Deployments and one Service. The Service selects pods by label, and changing that label moves all traffic between versions. No CI/CD pipeline is involved.
 
----
+## Prerequisites
 
-## ✅ Prerequisites
-
-To use this repo, make sure you have the following installed and set up:
-
-* A Kubernetes cluster (Kind, Minikube, or a managed cluster)
-* `kubectl` CLI configured for your cluster
+* A Kubernetes cluster (Kind, Minikube or a managed cluster)
+* `kubectl` configured for that cluster
 * Docker installed locally
-* Docker Hub account or any other image registry (used for pushing container images)
+* A Docker Hub account, or any other image registry
 
----
+## 1. Create the app
 
-## 🗂 Project Structure
+Create a directory with a `server.sh` file. It answers every HTTP request with the version set in the `VERSION` environment variable:
 
-```
-/blue-green-deployment
-├── /app
-│   └── server.sh               # Basic HTTP server script with version info
-│
-├── /manifests                  # Kubernetes manifests
-│   ├── blue-deployment.yaml    # Blue (stable) version of the app
-│   ├── green-deployment.yaml   # Green (new) version of the app
-│   └── service.yaml            # Service resource to control traffic
-│
-├── Dockerfile                  # Container definition for the app
-└── README.md                   # This documentation
+```sh
+#!/bin/sh
+while true; do
+  printf 'HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\n\r\n%s\n' "$VERSION" | nc -l -p 8000
+done
 ```
 
----
+Add a `Dockerfile` next to it:
 
-## 🚀 How to Use
+```dockerfile
+FROM alpine:3.20
+COPY server.sh /server.sh
+RUN chmod +x /server.sh
+EXPOSE 8000
+CMD ["/server.sh"]
+```
 
-### 1. **Build and Push Container Images**
+## 2. Build and push the image
 
-* Create your app images for each version.
-* Push them to your Docker Hub (or other) registry.
+Both versions use the same image. The manifests set a different `VERSION` for each. Replace `YOUR_DOCKER_USERNAME` with your Docker Hub username:
 
-  * You will need two versions: one for **v1** (blue) and one for **v2** (green).
-  * Tag them clearly (`v1.0`, `v2.0`, etc.).
+```sh
+docker build -t YOUR_DOCKER_USERNAME/myapp:1.0 .
+docker push YOUR_DOCKER_USERNAME/myapp:1.0
+```
 
-### 2. **Update Image References**
+## 3. Create the manifests
 
-* Replace `YOUR_DOCKER_USERNAME` in the manifest files (`blue-deployment.yaml`, `green-deployment.yaml`) with your actual Docker Hub username or image path.
+Create a `manifests` directory with three files. Replace `YOUR_DOCKER_USERNAME` in the two Deployments.
 
-### 3. **Deploy Blue Version**
+`blue-deployment.yaml`:
 
-* Apply the **blue deployment** and **service**:
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: blue-myapp
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: myapp
+      replica: blue
+  template:
+    metadata:
+      labels:
+        app: myapp
+        replica: blue
+    spec:
+      containers:
+        - name: myapp
+          image: YOUR_DOCKER_USERNAME/myapp:1.0
+          env:
+            - name: VERSION
+              value: "v1"
+          ports:
+            - containerPort: 8000
+```
 
-  ```sh
-  kubectl apply -f manifests/blue-deployment.yaml
-  kubectl apply -f manifests/service.yaml
-  ```
+`green-deployment.yaml` is the same file with `green` in place of `blue` and `v2` as the version:
 
-### 4. **Verify Deployment**
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: green-myapp
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: myapp
+      replica: green
+  template:
+    metadata:
+      labels:
+        app: myapp
+        replica: green
+    spec:
+      containers:
+        - name: myapp
+          image: YOUR_DOCKER_USERNAME/myapp:1.0
+          env:
+            - name: VERSION
+              value: "v2"
+          ports:
+            - containerPort: 8000
+```
 
-* In a second terminal, run a temporary curl pod in your cluster to test the response:
+`service.yaml` sends traffic to the blue pods:
 
-  ```sh
-  kubectl run curl --image=alpine/curl:8.2.1 -n kube-system -it --rm -- sh
-  ```
-* Inside the pod, run:
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: myapp
+spec:
+  selector:
+    app: myapp
+    replica: blue
+  ports:
+    - port: 8000
+      targetPort: 8000
+```
 
-  ```sh
-  for i in `seq 1 1000`; do curl myapp.default:8000/; echo ""; sleep 1; done
-  ```
-* You should see output indicating version **v1**.
+## 4. Deploy the blue version
 
-### 5. **Deploy Green Version**
+```sh
+kubectl apply -f manifests/blue-deployment.yaml
+kubectl apply -f manifests/service.yaml
+```
 
-* Apply the green deployment:
+## 5. Verify the deployment
 
-  ```sh
-  kubectl apply -f manifests/green-deployment.yaml
-  ```
+In a second terminal, start a temporary curl pod:
 
-* You'll notice that the `curl` terminal is still printing **v1**
+```sh
+kubectl run curl --image=alpine/curl:8.2.1 -n kube-system -it --rm -- sh
+```
 
-### 6. **Switch Traffic to Green**
+Inside the pod, request the Service once a second:
 
-* Edit `service.yaml` to point the `selector` from `replica: blue` to `replica: green`.
-* Apply the updated service:
+```sh
+for i in `seq 1 1000`; do curl myapp.default:8000/; echo ""; sleep 1; done
+```
 
-  ```sh
-  kubectl apply -f manifests/service.yaml
-  ```
-* Now traffic should be routed to the green version (**v2**).
+The output shows `v1`.
 
-### 7. **Rollback if Needed**
+## 6. Deploy the green version
 
-* To revert to the blue version, update the `service.yaml` selector back to `replica: blue` and re-apply it.
+```sh
+kubectl apply -f manifests/green-deployment.yaml
+```
 
----
+The curl terminal still prints `v1`, because the Service selects only blue pods.
 
-## 🧹 Cleanup
+## 7. Switch traffic to green
 
-To remove all resources:
+In `service.yaml`, change the selector from `replica: blue` to `replica: green`, then apply it:
+
+```sh
+kubectl apply -f manifests/service.yaml
+```
+
+The curl terminal now prints `v2`.
+
+## 8. Roll back
+
+Change the selector back to `replica: blue` and apply `service.yaml` again. The blue pods are still running, so the switch is immediate.
+
+## Cleanup
 
 ```sh
 kubectl delete deployment green-myapp
@@ -119,16 +183,11 @@ kubectl delete deployment blue-myapp
 kubectl delete service myapp
 ```
 
----
+## Next steps
 
-## ➕ Next Steps
-
-Here are some ways you can expand this project:
-
-* Add a CI/CD pipeline (e.g., GitHub Actions)
-* Automate image builds and deployments
-* Implement advanced routing with **Ingress**
-* Add health checks and automatic rollbacks
+* Add a CI/CD pipeline to build images and apply manifests
+* Route traffic through an Ingress
+* Add readiness probes so the Service only switches to healthy pods
 
 ## Disclaimer & Intent 
 

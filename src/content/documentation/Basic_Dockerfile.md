@@ -7,33 +7,46 @@ tags: ['Docker', 'Containers', 'Beginner']
 author: "Petrus Johannes Maas"
 ---
 
-# Basic Dockerfile Project
+# Basic Dockerfile
 
-This project contains a simple Dockerfile that, when built and run, outputs “Hello, Captain!” with the active user and the date to the console.
+This guide builds a small Docker image that prints "Hello, Captain!" with the active user and the date, then exits.
 
-**Prerequisites:**
-Ensure you have Docker installed on your machine. You can download and install Docker from [here](https://docs.docker.com/get-started/get-docker/):
+## Prerequisites
 
-### Instructions
+Docker must be installed. Installation steps are in the [Docker documentation](https://docs.docker.com/get-started/get-docker/).
 
-Clone my `roadmap.sh` repository (if applicable):
+## Create the Dockerfile
 
-```sh
-git clone https://github.com/petrusjohannesmaas/roadmap.sh.git
-cd basic-dockerfile
+Create an empty directory and add a file named `Dockerfile`:
+
+```dockerfile
+FROM alpine:3.20
+
+CMD ["sh", "-c", "echo \"Hello, Captain! User: $(whoami) | Date: $(date)\""]
 ```
 
-### Build the Docker image:
+`FROM` sets the base image. `CMD` sets the command that runs when the container starts. The shell expands `$(whoami)` and `$(date)` at run time, so the output changes on every run.
 
-Run the following command to build the Docker image using the Dockerfile in the root directory:
+## Build the image
+
+Run this in the directory that holds the Dockerfile:
 
 ```sh
 docker build -t hello-captain .
 ```
 
-After building the image, you can run (and delete) the container using:
+## Run the container
+
+The `--rm` flag deletes the container when it exits:
+
 ```sh
 docker run --rm hello-captain
+```
+
+The output looks like this:
+
+```
+Hello, Captain! User: root | Date: Fri Dec  4 08:00:00 UTC 2026
 ```
 
 ## Disclaimer & Intent 

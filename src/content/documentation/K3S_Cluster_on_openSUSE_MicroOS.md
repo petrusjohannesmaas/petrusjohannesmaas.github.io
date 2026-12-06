@@ -176,10 +176,6 @@ kubectl get nodes
 This concludes the initial testing phase. All that's left to do is to deploy containers to the cluster. For that, I'm going to need an image!
 
 
-### Image repository
-
-Have a look at my [Air Gapped Container Registry Image Registry](https://github.com/petrusjohannesmaas/research-lab/blob/main/projects/airgapped_container_image_registry.md) project to set up a self hosted image registry for your container builds.
-
 ## Disclaimer & Intent 
 
 This project was developed for **research and portfolio purposes**. The

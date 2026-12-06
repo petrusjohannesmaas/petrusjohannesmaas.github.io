@@ -25,8 +25,8 @@ sudo apt install sysbench lshw
 
 **Clone the repository**:
 ```shell
-git clone https://github.com/petrusjohannesmaas/server-stats
-cd server-stats
+git clone https://github.com/petrusjohannesmaas/server-utilities
+cd server-utilities
 ```
 
 **Make a script executable**:

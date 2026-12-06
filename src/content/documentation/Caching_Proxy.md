@@ -38,7 +38,7 @@ You should receive the response from the origin and subsequent requests will hit
 ### Clone the Repository
 
 ```sh
-git clone https://github.com/petrusjohannesmaas/roadmap.sh
+git clone https://github.com/petrusjohannesmaas/caching-proxy
 cd caching-proxy
 ```
 

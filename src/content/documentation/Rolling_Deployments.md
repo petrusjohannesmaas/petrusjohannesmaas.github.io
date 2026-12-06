@@ -214,11 +214,11 @@ This ensures that the **registry's stored images persist** across restarts inste
 
 ## **Stage 3: Create, build and store 2 versions of an API**
 
-I used my **ECR-API-Templates** repository for a basic Go HTTP server. Clone the repository:
+I used my **api-containerfile-templates** repository for a basic Go HTTP server. Clone the repository:
 
 ```sh
-git clone https://github.com/petrusjohannesmaas/ECR-API-Templates
-cd ECR-API-Templates/go
+git clone https://github.com/petrusjohannesmaas/api-containerfile-templates
+cd api-containerfile-templates/go
 ```
 
 In the **/api** folder update the `server.go` file:
