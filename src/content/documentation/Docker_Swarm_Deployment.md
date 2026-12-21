@@ -68,7 +68,7 @@ Check the running services:
 docker service ls
 docker service ps web-server
 ```
-Now, open a browser and visit **http://<Swarm-Manager-IP>:8080** to see the Nginx welcome page!
+Now, open a browser and visit **http://\<Swarm-Manager-IP>:8080** to see the Nginx welcome page!
 
 ### Future enhancements
 - Add a database example (e.g., PostgreSQL, Redis)

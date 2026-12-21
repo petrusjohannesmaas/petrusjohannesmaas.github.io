@@ -4,7 +4,10 @@ export type Doc = CollectionEntry<'documentation'>;
 
 export async function getDocs(): Promise<Doc[]> {
   const docs = await getCollection('documentation');
-  return docs.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+  // Newest first. Docs with the same date keep a fixed order, by file name.
+  return docs.sort(
+    (a, b) => b.data.date.getTime() - a.data.date.getTime() || (a.filePath ?? '').localeCompare(b.filePath ?? ''),
+  );
 }
 
 export function readingTime(body: string | undefined): number {
