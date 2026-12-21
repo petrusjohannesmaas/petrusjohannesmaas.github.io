@@ -15,6 +15,8 @@ export default defineConfig({
     // `server`, not `vite.server`, which Astro overwrites.
     allowedHosts: ['runner.tail9f6fa3.ts.net'],
   },
+  // Astro 7 defaults to 'jsx', which drops some spaces between inline elements.
+  compressHTML: true,
   devToolbar: {
     // The toolbar overlays the bottom of the page over the tailnet.
     enabled: false,
